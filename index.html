@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClusterBuds Vape Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE clinical harm-reduction leaflet, calm and exact, like clusterinfo.org guides
+   IDEA a medicine-box insert: device settings printed like a dosing label
+   PICTURE the temperature window: every common setup plotted on one heat scale, too cool / target / too hot
+   COLOUR white ground, black ink, emerald for the target window, pale pink panels, red only for combustion
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT title band then full-width heat chart; phone stacks title, chart, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111,#e9f2ee);--mute:light-dark(#4b5551,#9fb3aa);--em:light-dark(#00875a,#2fd49a);--emf:light-dark(#d9f4e8,#0c3324);--pk:light-dark(#ffd6e0,#3a1a24);--pkink:light-dark(#7a1030,#ffc2d1);--red:light-dark(#c8102e,#ff5c6c);--cool:light-dark(#cfd8dc,#28343a);--hot:light-dark(#ffb3a7,#5a2a24);--line:light-dark(#d6dcd9,#1f3a2f);--panel:light-dark(#f4f7f5,#0a2219)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--em)}
+.top{border-top:10px solid var(--em)}
+.lede{font-size:19px;max-width:62ch;margin-top:14px}
+.meta{color:var(--mute);font-size:14px;margin-top:10px}
+.warn{background:var(--pk);color:var(--pkink);padding:14px 18px;margin-top:18px;max-width:820px;font-size:15px}
+.warn b{color:inherit}
+.chk{display:inline-block;background:var(--pk);color:var(--pkink);font-size:13px;font-weight:700;padding:0 7px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;padding:9px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:4px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--emf);outline:2px solid var(--em)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.heat{margin-top:26px}
+.scale,.hr{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 3.6em;gap:0 12px;align-items:center}
+.zones{position:relative;height:30px;display:flex;font-size:13px;font-weight:700}
+.zones span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.hr{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hr .tr{position:relative;height:20px;background:linear-gradient(90deg,var(--cool) 0 var(--a),var(--emf) var(--a) var(--b),color-mix(in srgb,var(--hot) 45%,transparent) var(--b) var(--c),color-mix(in srgb,var(--red) 18%,transparent) var(--c))}
+.hr .bar{position:absolute;top:3px;height:14px;border-radius:7px;background:var(--ink)}
+.hr .bar.ok{background:var(--em)}
+.hr .bar.bad{background:var(--red)}
+.hr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--mute)}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cap{font-style:italic;color:var(--mute);font-size:14px;margin-top:10px;max-width:none}
+.alt{background:var(--panel)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 40px}
+.dev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
+.dev svg{width:100%;height:auto;color:var(--ink)}
+.dev h3{margin-top:0}
+.dev dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.dev dt{font-weight:700}
+.dev dd{margin:0}
+.verdict{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--emf);color:var(--em)}
+.verdict.no{background:var(--pk);color:var(--pkink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.steps{display:flex;gap:4px;margin:18px 0 6px}
+.steps div{padding:12px 10px;font-size:14px;line-height:1.3;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.steps b{font-size:15px;display:block}
+.steps i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.s1{background:var(--cool)}
+.s2{background:var(--em);color:#fff}
+.s3{background:var(--emf)}
+.s4{background:var(--pk);color:var(--pkink)}
+.formula{font-size:22px;font-weight:800;margin:10px 0}
+ul,ol{padding-left:1.2em;margin:0 0 12px;max-width:70ch}
+li{margin-bottom:5px}
+.anat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;margin:20px 0 8px}
+.anat figure{margin:0}
+.anat svg{width:100%;height:auto;color:var(--ink);max-height:460px}
+.parts{margin:0;padding-left:1.4em}
+.parts li{margin-bottom:8px}
+@media(max-width:700px){.anat{grid-template-columns:minmax(0,1fr)}.anat svg{max-height:340px}}
+.calc{display:grid;gap:6px;background:var(--bg);border:2px solid var(--ink);padding:18px;align-self:start}
+.calc label{font-weight:700;font-size:15px;margin-top:6px}
+.calc input,.calc select{font:inherit;font-size:16px;padding:10px;min-height:44px;border:1.5px solid var(--mute);border-radius:4px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc input:focus,.calc select:focus{outline:3px solid var(--em);outline-offset:1px}
+.calc output{display:block;margin:12px 0 4px;padding:12px;background:var(--emf);font-size:15px}
+.calc output b{font-size:28px;display:block;line-height:1.1}
+.box{border-left:6px solid var(--em);padding:6px 0 6px 16px;margin:18px 0}
+.box.p{border-color:var(--red)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.dev{grid-template-columns:96px minmax(0,1fr);gap:14px}.steps{flex-direction:column}.steps div{min-height:0;flex-direction:row;align-items:baseline;gap:10px;flex:none!important}}
+@media(max-width:600px){.scale,.hr{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em}.hr{font-size:13px}.zones span{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Setting up a vape to abort cluster attacks with DMT</h1>
+<p class="lede">Most failed first attempts are a device problem, not a medicine problem. This guide shows which vapes work, how to set them, what liquid strength suits each one, and how to inhale so the dose reaches your lungs.</p>
+<p class="meta">Draft v0.1 for ClusterBuds review · December 2026 · Covers device setup and technique only. It does not cover making or getting DMT.</p>
+<div class="warn"><b>Not medical advice.</b> This is harm-reduction information shared by patients, for patients. DMT is illegal in most places. Read the safety and drug-interaction chapter of the <a href="https://www.clusterinfo.org/en/guides/dmt-for-cluster-headaches">ClusterInfo DMT guide</a> before first use, never combine with lithium, and do your first session with a sober sitter. Items marked <span class="chk">Check</span> are estimates or unconfirmed specs.</div>
+
+<section class="heat" aria-label="Estimated vapor temperature by setup">
+<h2 style="margin-top:28px">Each setup lands in a different heat zone</h2>
+<p>DMT needs enough heat to vaporize but breaks down when it gets too hot. Bars show the estimated vapor temperature of common setups, from the CHARC dose estimator model.</p>
+<div class="scale"><span></span><div class="zones" id="zones"></div><span></span></div>
+<div id="rows"></div>
+<div class="scale"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+<p class="cap">Modelled estimates from nnDMT CH Abort Dose Estimator v1.0, not measurements. Target window about 160 to 190°C. Below about 150°C little DMT vaporizes; above about 220°C it starts to combust. <span class="chk">Check</span> zone edges against the estimator's final numbers.</p>
+</section>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#summary">Summary</a><a href="#power">Volts, watts and ohms</a><a href="#devices">Devices</a><a href="#carts">510 carts and batteries</a><a href="#mix">Mix ratios</a><a href="#technique">Inhale and hold</a><a href="#trouble">Troubleshooting</a><a href="#safety">Safety</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="summary">
+<div class="wrap">
+<h2>The best setup is the one you can control</h2>
+<p><b>For most people:</b> a variable-voltage 510 battery with a ceramic-coil cartridge, started at about 2.4 to 2.8V. It's cheap, sold everywhere, and easy to adjust. <b>If leaks keep beating you:</b> an RTA tank on a temperature-control box mod. <b>For home use with dry DMT:</b> a temperature-controlled e-rig such as the Ispire Daab.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setup</th><th>Start at</th><th>Mix (DMT : PG)</th><th>Leak risk</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>510 battery + ceramic cart</b></td><td>2.4–2.8V</td><td>1:1 to 1:3</td><td>Medium</td><td><span class="verdict">Recommended</span></td></tr>
+<tr><td><b>Pod, adjustable watts</b></td><td>Pod-specific, see below</td><td>1:2 to 1:3</td><td>Medium–high</td><td><span class="verdict">Works if adjustable</span></td></tr>
+<tr><td><b>Pod, fixed low power</b></td><td>n/a</td><td>1:2 to 1:3</td><td>Medium–high</td><td><span class="verdict no">Borderline</span></td></tr>
+<tr><td><b>RTA tank + TC box mod</b></td><td>TC 140–150°C, 12–15W</td><td>about 1:1 to 1:3, ≤15% VG</td><td>Low</td><td><span class="verdict">Most reliable, more setup</span></td></tr>
+<tr><td><b>E-rig / TC wax device</b></td><td>160–185°C or lowest preset</td><td>No liquid, dry load</td><td>None</td><td><span class="verdict">Home use</span></td></tr>
+<tr><td><b>Cotton-wick cart, torch, lighter</b></td><td>n/a</td><td>n/a</td><td>n/a</td><td><span class="verdict no">Avoid</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="power">
+<div class="wrap grid2">
+<div>
+<h2>Volts, watts and ohms in plain terms</h2>
+<p><b>Ohms (Ω)</b> is the coil's resistance, printed on the cart or pod. <b>Volts (V)</b> is what a 510 battery lets you set. <b>Watts (W)</b> is the heating power that results:</p>
+<p class="formula">watts = volts × volts ÷ ohms</p>
+<p>So 2.6V on a 1.4Ω ceramic cart is about 4.8W, and 3.4V is about 8.3W. Higher ohms means less heat at the same voltage.</p>
+<p>Watts aren't temperature. A big pod coil with lots of airflow can sit at 11W and still run cooler than a small cart coil at 5W. That's why a pod that's fine for nicotine can leave DMT mostly unvaporized.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Why a pod can do nothing at all</h3>
+<p>Many pods are built for nicotine liquid and only offer fixed power or three presets (low, normal, high). The estimator puts an 11W fixed pod at about 130°C on any coil. Community testers say that is usually just enough, but if the vapor is thin or you feel nothing after two good puffs, it is underheating: you get vapor from the PG, but little DMT in it.</p>
+<p>Example: the Vaporesso XROS 6 sets watts in 0.5W steps <b>only with its 0.4Ω pod</b>. Its 0.6Ω and 0.8Ω pods, the ones in the box, get only preset modes. <span class="chk">Check</span> (from a UK retailer comparison).</p>
+<h3>Temperature control (TC) mode</h3>
+<p>TC mode on a box mod reads the coil's resistance to hold a set temperature. It only works with nickel, titanium or stainless steel (SS316) coils, not ceramic carts. The number on screen is the temperature of the <i>coil</i> heating the liquid, not of the vapor itself, which is why RTA users set 140–150°C while the vapor estimates above run higher.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="devices">
+<div class="wrap">
+<h2>Choosing and setting up your device</h2>
+<p>Four device families work. Each one is shown with the settings to start from and its usual failure.</p>
+
+<div class="grid2">
+
+<article class="dev">
+<svg viewBox="0 0 150 330" role="img" aria-label="510 cartridge screwed onto a pen battery">
+<rect x="56" y="8" width="38" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="50" y="42" width="50" height="104" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>
+<rect x="53" y="70" width="44" height="73" fill="#e8a33d" opacity=".55"/>
+<rect x="70" y="42" width="10" height="104" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="56" y="130" width="38" height="16" fill="var(--em)"/>
+<circle cx="62" cy="138" r="2.5" fill="var(--bg)"/><circle cx="88" cy="138" r="2.5" fill="var(--bg)"/>
+<rect x="62" y="146" width="26" height="12" fill="currentColor"/>
+<line x1="62" y1="150" x2="88" y2="150" stroke="var(--bg)"/><line x1="62" y1="154" x2="88" y2="154" stroke="var(--bg)"/>
+<rect x="52" y="158" width="46" height="166" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="75" cy="196" r="7" fill="var(--em)"/>
+<rect x="63" y="214" width="24" height="12" rx="2" fill="currentColor"/>
+<text x="75" y="223.5" font-size="9" text-anchor="middle" fill="var(--bg)" font-weight="700">2.6V</text>
+</svg>
+<div>
+<h3>510 battery + ceramic cartridge <span class="verdict">Start here</span></h3>
+<p>A cart (tank, center airway and coil) screws onto a pen or small box battery through the standard 510 thread. Pick a <b>ceramic</b> coil and a battery with <b>adjustable voltage</b> in small steps (0.1–0.2V).</p>
+<dl>
+<dt>Set to</dt><dd>Start 2.4V. Raise 0.1–0.2V until vapor is visible and smooth. Most land at 2.4–2.8V (est. 165–185°C). 3.0–3.4V is borderline; 3.6V+ burns it.</dd>
+<dt>Mix</dt><dd>1:1 to 1:3 DMT:PG (ClusterInfo default 1:3).</dd>
+<dt>Gear named</dt><dd>Batteries: Yocan UNI Pro 2.0, Zeus Ion Pro, CCell Fino (2.2–3.6V in 0.2V steps; adjust and preheat only work with the power dock attached). Carts: CCELL ceramic, O2VAPE Vari-Flow (adjustable airflow). Full comparison in <a href="#carts">510 carts and batteries</a>.</dd>
+<dt>Fails by</dt><dd>Leaking, clogging when cold, and too-high preset voltages. Skip the preheat button: it can overheat a small fill.</dd>
+</dl>
+</div>
+</article>
+
+<article class="dev">
+<svg viewBox="0 0 150 330" role="img" aria-label="Pod vape with coil resistance and power setting">
+<path d="M58 14h34l10 92H48z" fill="var(--panel)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M52 60h46l4 46H48z" fill="#e8a33d" opacity=".55"/>
+<rect x="64" y="80" width="22" height="22" rx="3" fill="var(--em)"/>
+<text x="75" y="95" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">0.8Ω</text>
+<rect x="44" y="106" width="62" height="214" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="56" y="134" width="38" height="26" rx="3" fill="currentColor"/>
+<text x="75" y="151.5" font-size="11" text-anchor="middle" fill="var(--bg)" font-weight="700">11W</text>
+<rect x="68" y="176" width="14" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="75" cy="186" r="4" fill="var(--em)"/>
+</svg>
+<div>
+<h3>Pod systems <span class="verdict">Only if adjustable</span></h3>
+<p>A refillable pod with a built-in coil clips into a small battery. Pods hit harder than carts, so the mix can be weaker. The catch is power: choose a model where <b>you set the watts</b>.</p>
+<dl>
+<dt>Set to</dt><dd>Use the estimator's pod table (below). Starting points: XROS Pro or Xlim SQ2 with a 0.6Ω pod (est. ~171°C at default). Raise slowly; SMOK Nord-class 80W devices need manual care.</dd>
+<dt>Mix</dt><dd>1:2 to 1:3 DMT:PG, about 80/20 PG/VG.</dd>
+<dt>Fill</dt><dd>Half to two-thirds only. A big, full pod floods the coil and leaks.</dd>
+<dt>Fails by</dt><dd>Fixed ~11W output (XROS 2/3 class, est. ~130°C) is borderline: fine if vapor is full, underheating if it is thin. Preset-only modes can do the same. Pods leak more than carts.</dd>
+</dl>
+</div>
+</article>
+
+<article class="dev">
+<svg viewBox="0 0 150 330" role="img" aria-label="Rebuildable tank atomizer on a box mod">
+<rect x="62" y="6" width="26" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="40" y="28" width="70" height="12" fill="currentColor"/>
+<rect x="44" y="40" width="62" height="66" rx="3" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>
+<rect x="47" y="64" width="56" height="40" fill="#e8a33d" opacity=".55"/>
+<rect x="66" y="40" width="18" height="48" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+<path d="M60 96c4-8 26-8 30 0" fill="none" stroke="var(--em)" stroke-width="4"/>
+<rect x="40" y="106" width="70" height="16" fill="currentColor"/>
+<rect x="52" y="111" width="8" height="6" fill="var(--bg)"/><rect x="90" y="111" width="8" height="6" fill="var(--bg)"/>
+<rect x="30" y="126" width="90" height="196" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="44" y="146" width="62" height="48" rx="3" fill="currentColor"/>
+<text x="75" y="166" font-size="10" text-anchor="middle" fill="var(--bg)" font-weight="700">TC 145°C</text>
+<text x="75" y="182" font-size="10" text-anchor="middle" fill="var(--bg)">14W SS316</text>
+<rect x="46" y="212" width="18" height="10" rx="3" fill="var(--em)"/><rect x="86" y="212" width="18" height="10" rx="3" fill="var(--em)"/>
+</svg>
+<div>
+<h3>RTA tank on a box mod <span class="verdict">Least leaky</span></h3>
+<p>A rebuildable tank: you fit the coil (or mesh) and cotton wick yourself, then screw it onto a box mod with temperature control. More setup, but a good tank barely leaks and holds a lot of doses.</p>
+<dl>
+<dt>Set to</dt><dd>TC mode, SS316 coil. Community settings: 12–15W at 140–150°C on small mesh tanks (Profile M: 14W at 150°C after a 50W preheat to 138°C). Change one value at a time.</dd>
+<dt>Mix</dt><dd>About 100:85:15 DMT:PG:VG, up to 1:3. Keep VG at 15–20% or less: thicker liquid starves the wick, and VG masks the burnt taste that warns you.</dd>
+<dt>Tanks named</dt><dd>Steam Crave Meson, Wotofo Profile M / X, Hellvape DRM / Dead Rabbit 3, Osiris Mini.</dd>
+<dt>Fails by</dt><dd>Temperature swings in storage (air expands and pushes liquid out), old wicks, too much VG.</dd>
+</dl>
+</div>
+</article>
+
+<article class="dev">
+<svg viewBox="0 0 150 330" role="img" aria-label="E-rig with glass top and heated cup">
+<path d="M66 8h18v60c18 6 28 22 28 40 0 26-17 44-37 44s-37-18-37-44c0-18 10-34 28-40z" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>
+<path d="M44 118c8 22 54 22 62 0" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<rect x="54" y="152" width="42" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<ellipse cx="75" cy="160" rx="13" ry="4" fill="var(--em)"/>
+<rect x="34" y="178" width="82" height="144" rx="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="50" y="204" width="50" height="24" rx="3" fill="currentColor"/>
+<text x="75" y="220.5" font-size="11" text-anchor="middle" fill="var(--bg)" font-weight="700">170°C</text>
+<circle cx="75" cy="252" r="9" fill="var(--em)"/>
+</svg>
+<div>
+<h3>E-rigs and TC wax devices <span class="verdict">Home use</span></h3>
+<p>A heated cup or chamber you load with dry DMT. No liquid, so no leaks or mixing, and a scale tells you exactly what went in. Bulky and pricier.</p>
+<dl>
+<dt>Set to</dt><dd>Ispire Daab 160–185°C (best path: all glass, true TC). Dr. Dabber Switch levels 6–9. Puffco Peak Pro and Focus V Carta 2: lowest preset. Yocan Orbit: 3.4V white LED only; blue 3.7V and green 4.0V combust it.</dd>
+<dt>Load</dt><dd>Weigh each load on a 0.001g scale. Pre-melt: fire 3–4 seconds so the powder melts before you inhale, and never inhale unmelted powder.</dd>
+<dt>Fails by</dt><dd>Hot settings (most presets are built for cannabis), hot-start vapor loss, crystals condensing on cool glass.</dd>
+</dl>
+</div>
+</article>
+
+</div>
+
+<h3 id="ptable">Pod systems: estimated temperature at default wattage</h3>
+<div class="scroll"><table>
+<thead><tr><th>Device</th><th class="n">0.4Ω</th><th class="n">0.6Ω</th><th class="n">0.8Ω</th><th class="n">1.0Ω</th><th>Rating</th></tr></thead>
+<tbody>
+<tr><td>XROS Pro (5–28W adj.)</td><td class="n">~179°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
+<tr><td>Xlim SQ2 (5–30W adj.)</td><td class="n">~193°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
+<tr><td>SMOK Nord 5 (5–80W adj.)</td><td class="n">~238°C</td><td class="n">~206°C</td><td class="n">~179°C</td><td class="n">~152°C</td><td>Manual adjust needed</td></tr>
+<tr><td>XROS 3 / 2 (11W fixed)</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td>Borderline: thin vapor means underheating</td></tr>
+</tbody></table></div>
+<p class="cap">From the estimator's pod table, which rates the fixed 11W XROS "Adequate". It sits at the low edge, so judge it by the vapor: thin vapor or no effect means move to an adjustable device.</p>
+
+<h3>Other devices</h3>
+<p><b>E-mesh RDAs</b> (drip onto a mesh strip) are efficient and easy to clean, but they're open drippers, so they aren't handy at 3am. <b>Disposable pre-filled pens</b> work, but their strength is unknown: start with a tiny puff. <b>Cotton-wick carts, glass pipes and torches</b> give uncontrolled heat and burn much of the dose. Avoid them.</p>
+</div>
+</section>
+
+<section class="band alt" id="carts">
+<div class="wrap">
+<h2>510 carts and batteries in depth</h2>
+<p>A 510 cart on an adjustable-voltage battery is what most cluster patients use. Choose the cart and battery as a pair: what matters is the heat they produce together, not either number alone.</p>
+
+<div class="anat">
+<figure>
+<svg viewBox="0 0 200 310" role="img" aria-label="Cut-away 510 cartridge on a battery, with numbered parts">
+<rect x="76" y="8" width="48" height="40" rx="9" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+<path d="M82 48v-8h36v8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="64" y="48" width="72" height="150" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+<rect x="67" y="96" width="66" height="99" fill="#e8a33d" opacity=".55"/>
+<rect x="92" y="48" width="16" height="122" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="74" y="168" width="52" height="30" rx="3" fill="var(--em)"/>
+<rect x="70" y="178" width="7" height="7" fill="var(--bg)" stroke="currentColor"/><rect x="123" y="178" width="7" height="7" fill="var(--bg)" stroke="currentColor"/>
+<rect x="64" y="198" width="72" height="16" fill="currentColor"/>
+<rect x="76" y="202" width="10" height="8" fill="var(--bg)"/><rect x="114" y="202" width="10" height="8" fill="var(--bg)"/>
+<rect x="84" y="214" width="32" height="22" fill="currentColor"/>
+<line x1="84" y1="220" x2="116" y2="220" stroke="var(--bg)"/><line x1="84" y1="225" x2="116" y2="225" stroke="var(--bg)"/><line x1="84" y1="230" x2="116" y2="230" stroke="var(--bg)"/>
+<rect x="56" y="236" width="88" height="70" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="80" y="252" width="40" height="18" rx="2" fill="currentColor"/>
+<text x="100" y="265" font-size="11" text-anchor="middle" fill="var(--bg)" font-weight="700">2.6V</text>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<line x1="40" y1="28" x2="76" y2="28" stroke="currentColor"/><circle cx="30" cy="28" r="11" fill="var(--ink)"/><text x="30" y="32" fill="var(--bg)">1</text>
+<line x1="136" y1="80" x2="160" y2="80" stroke="currentColor"/><circle cx="170" cy="80" r="11" fill="var(--ink)"/><text x="170" y="84" fill="var(--bg)">2</text>
+<line x1="40" y1="120" x2="92" y2="120" stroke="currentColor"/><circle cx="30" cy="120" r="11" fill="var(--ink)"/><text x="30" y="124" fill="var(--bg)">3</text>
+<line x1="40" y1="182" x2="70" y2="182" stroke="currentColor"/><circle cx="30" cy="182" r="11" fill="var(--ink)"/><text x="30" y="186" fill="var(--bg)">4</text>
+<line x1="126" y1="176" x2="160" y2="160" stroke="currentColor"/><circle cx="170" cy="156" r="11" fill="var(--ink)"/><text x="170" y="160" fill="var(--bg)">5</text>
+<line x1="136" y1="206" x2="160" y2="206" stroke="currentColor"/><circle cx="170" cy="206" r="11" fill="var(--ink)"/><text x="170" y="210" fill="var(--bg)">6</text>
+<line x1="40" y1="226" x2="84" y2="226" stroke="currentColor"/><circle cx="30" cy="226" r="11" fill="var(--ink)"/><text x="30" y="230" fill="var(--bg)">7</text>
+<line x1="144" y1="262" x2="160" y2="262" stroke="currentColor"/><circle cx="170" cy="262" r="11" fill="var(--ink)"/><text x="170" y="266" fill="var(--bg)">8</text>
+</g>
+</svg>
+<figcaption class="cap">Inside a 510 cart. Liquid soaks through the intake holes into the ceramic coil; air flows up the center post and carries the vapor out.</figcaption>
+</figure>
+<ol class="parts">
+<li><b>Mouthpiece.</b> Screw-on tops can be opened to refill. Press-on "childproof" tops lock for good once pressed, so fill those once and press only when you're sure. A loose or crooked top is the most common cause of leaks.</li>
+<li><b>Tank.</b> Glass or ceramic is easy to inspect and doesn't react with the mix. Plastic tanks are lighter but can crack.</li>
+<li><b>Center post (airway).</b> Never fill into it. "Postless" carts have a wide open airway and simpler filling; "posted" carts have a fixed central tube.</li>
+<li><b>Intake holes.</b> Where liquid enters the coil. DMT in PG is thin, so it soaks in fast: if a cart floods or gurgles, a smaller-hole cart (around 1.2–1.5mm) or 10–20% VG helps. <span class="chk">Check</span></li>
+<li><b>Coil.</b> Choose ceramic (or quartz-core ceramic). No cotton wicks. Typical resistance 1.0–1.6Ω; it's printed on the box or shown on a battery's screen.</li>
+<li><b>Airflow ring.</b> Some carts (O2VAPE Vari-Flow) let you narrow the airflow for a slower, warmer draw.</li>
+<li><b>510 thread.</b> Screw on finger-tight only; over-tightening pushes in the battery's center pin and the cart stops firing.</li>
+<li><b>Battery.</b> Sets the voltage. Look for a display or clearly marked steps so you can repeat a setting at 3am.</li>
+</ol>
+</div>
+
+<h3>Set the voltage by the cart's resistance</h3>
+<p>The voltages in this guide assume a typical ceramic cart of about 1.0–1.4Ω. A higher-resistance cart makes less heat at the same voltage, so it needs more volts: to match 2.6V on a 1.4Ω cart (about 4.8W), a 2.8Ω cart such as the iKrusher Avaz Pro needs about 3.7V. Use watts to compare, and let the vapor have the final say. <span class="chk">Check</span></p>
+<div class="scroll"><table>
+<thead><tr><th>Cart resistance</th><th class="n">Start at</th><th class="n">Usual range</th><th class="n">Power at start</th></tr></thead>
+<tbody id="vtab"></tbody>
+</table></div>
+<p class="cap">Volts that give the same heating power (about 4–6W) as the 2.4–2.8V community range on a 1.4Ω ceramic cart. Calculated, not measured. Resistance readings also vary by device: ORG measured the Avaz Pro at 2.7–2.9Ω on a DNA mod but 3.9–4.8Ω on a Zeus Ion Pro.</p>
+
+<h3>Carts compared</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cart</th><th>Heating</th><th>Resistance</th><th>Body</th><th>Top</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>O2VAPE All Glass Vari-Flow</b></td><td>Ceramic cell</td><td>Not listed</td><td>All glass</td><td>Screw-on, wide fill hole</td><td>Adjustable airflow. 0.5 or 1ml, about $5–10.</td></tr>
+<tr><td><b>O2VAPE All Glass, Full Ceramic</b></td><td>Ceramic cell</td><td>Not listed</td><td>Glass or ceramic</td><td>Not listed</td><td>Same maker, no airflow ring. About $9.</td></tr>
+<tr><td><b>Helio Quartz Core Ceramic XL</b></td><td>Quartz-core ceramic</td><td>1.4Ω</td><td>Glass, zirconia ceramic post</td><td>Press-on, locks</td><td>Single fill. Quartz can run hotter in spots, so start low. $12 for 3.</td></tr>
+<tr><td><b>CCELL ceramic</b></td><td>Ceramic</td><td>About 1.4Ω <span class="chk">Check</span></td><td>Varies by model</td><td>Varies</td><td>The estimator's reference cart. Not yet tested by ORG; several models reported to work well.</td></tr>
+<tr><td><b>Alpha Green all-ceramic 510</b></td><td>Ceramic</td><td>Not listed</td><td>Full ceramic</td><td>Not listed</td><td>0.5 or 1ml. Specs and prices only on request.</td></tr>
+<tr><td><b>iKrusher Avaz Pro</b></td><td>Not listed</td><td>2.7–2.9Ω (DNA)</td><td>Plastic, postless, tall</td><td>Not listed</td><td>Holds about 1.05g of mix. High resistance: needs more volts.</td></tr>
+<tr><td><b>iKrusher Dano Pro</b></td><td>Not listed</td><td>2.8–2.9Ω (DNA)</td><td>Plastic, postless, short</td><td>Not listed</td><td>Not yet fill-tested.</td></tr>
+<tr><td><b>iKrusher Karno</b></td><td>Not listed</td><td>1.7Ω (DNA)</td><td>Glass and ceramic, posted</td><td>Not listed</td><td>Not yet fill-tested.</td></tr>
+</tbody></table></div>
+<p class="cap">Resistance readings marked DNA are ORG's measurements; the rest are from maker pages. O2VAPE lists 3.2–4.8V for its carts: those numbers are for cannabis oil and run hot for DMT.</p>
+
+<h3>Batteries compared</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Battery</th><th>Range</th><th>Steps</th><th>Capacity</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>Zeus Ion Pro</b></td><td>1.6–4.2V</td><td>0.1V</td><td>650mAh</td><td>Best tested. "Smart voltage curve" adjusts power during the draw. 10s preheat runs at a gentle 1.8V. Fits carts up to about 13mm wide. About $66–100.</td></tr>
+<tr><td><b>Yocan UNI Pro 2.0</b></td><td>1.8–4.2V</td><td>0.1V</td><td>650mAh</td><td>ORG favourite. Screen shows volts and ohms; adjustable opening fits most carts. Hard to find now; watch for clones.</td></tr>
+<tr><td><b>CCELL Fino</b></td><td>2.2–3.6V</td><td>0.2V</td><td>Dock 1000mAh</td><td>Small pen plus power dock. You can only change voltage or preheat with the dock attached, so set it before bed.</td></tr>
+<tr><td><b>O2VAPE Flip Ultra</b></td><td>2.7–4.8V</td><td>Not listed</td><td>650mAh</td><td>Screen with puff counter. Its lowest setting, 2.7V, is already near the top of the target range for a 1.4Ω cart.</td></tr>
+<tr><td><b>Yocan UNI 4.0</b></td><td><span class="chk">Check</span></td><td></td><td></td><td>Entry level, about $25. Not as good as the UNI Pro 2.0 but solid and affordable.</td></tr>
+<tr><td><b>Lil Bitty</b></td><td><span class="chk">Check</span></td><td></td><td></td><td>Mid-range, about $35.</td></tr>
+<tr><td><b>Vaporesso GEN Fit 20W</b></td><td>Watts <span class="chk">Check</span></td><td></td><td></td><td>Box mod with autofire. ORG thinks it suits THC or 5-MeO-DMT better than N,N-DMT.</td></tr>
+<tr><td><b>Eleaf iStick Mini 20W</b></td><td>Watts <span class="chk">Check</span></td><td></td><td></td><td>Small 20W box mod, about $20.</td></tr>
+<tr><td><b>Hamilton Devices PS1</b></td><td>3.2–4.0V</td><td>Not listed</td><td>1100mAh</td><td>Takes two carts and works as a bubbler. Its 3.2V minimum is borderline-hot for ceramic carts, so not a first choice for DMT.</td></tr>
+</tbody></table></div>
+<p class="cap">Specs from maker and retailer pages, December 2026. Prices change. Cheap "3-click" pens with three unnamed presets aren't listed: their voltages vary by brand and are rarely printed, so you can't repeat a known setting.</p>
+
+
+<h3 id="weigh">How much DMT is in each puff? Weigh the cart</h3>
+<div class="grid2">
+<div>
+<p>A 0.001g (milligram) scale tells you how much liquid leaves the cart. Scales this cheap are only accurate to about ±2mg, so weigh across 10 puffs, never one.</p>
+<ol>
+<li><b>Empty cart (E).</b> Weigh the new cart before filling.</li>
+<li><b>Full cart (F).</b> Weigh after filling. F − E is the liquid you put in.</li>
+<li><b>Before (A).</b> Weigh the cart, mouthpiece on, off the battery.</li>
+<li><b>Take 10 normal puffs</b> over hours or days, and keep a tally.</li>
+<li><b>After (B).</b> Weigh again.</li>
+<li><b>Liquid per puff</b> = (A − B) ÷ 10.</li>
+<li><b>DMT per puff</b> = liquid per puff × DMT share of the mix.</li>
+</ol>
+<p><b>DMT share</b> = DMT weight ÷ (DMT weight + carrier weight). PG weighs about 1.04g per ml, so 1:1 is about 49% DMT, 1:2 about 32%, 1:3 about 24%, 1:4 about 19%.</p>
+<p>This is what leaves the cart, not what you absorb: some is exhaled or condenses in the mouthpiece. Use it to compare settings and keep your own log, not as a medical dose.</p>
+</div>
+<form class="calc" id="calc" aria-label="Per-puff calculator">
+<label for="cr">Mix ratio, DMT : PG (ml per g)</label>
+<select id="cr"><option value="1">1:1</option><option value="2">1:2</option><option value="3" selected>1:3</option><option value="4">1:4</option><option value="5">1:5</option></select>
+<label for="ca">Cart weight before (A), grams</label><input id="ca" type="number" step="0.001" inputmode="decimal" value="7.250">
+<label for="cb">Cart weight after (B), grams</label><input id="cb" type="number" step="0.001" inputmode="decimal" value="7.130">
+<label for="cn">Puffs taken</label><input id="cn" type="number" step="1" min="1" inputmode="numeric" value="10">
+<output id="co" aria-live="polite"></output>
+<p class="cap" style="margin:0">Example numbers. Enter your own weights.</p>
+</form>
+</div>
+<div class="grid2">
+<div>
+<h3>Setting up a 510 pen, step by step</h3>
+<ol>
+<li>Charge the battery fully. Most pens unlock and lock with five quick clicks.</li>
+<li>Fill the cart along the tank wall, 1–2mm below the rim, then close the top firmly and straight.</li>
+<li>Stand it upright for 15 minutes so the coil soaks.</li>
+<li>Screw it on finger-tight. Check the screen shows the expected resistance.</li>
+<li>Set the start voltage for your cart from the table above.</li>
+<li>Take a short 2–3 second draw. No vapor or very thin vapor: up 0.1V. Harsh or hot: down 0.1–0.2V.</li>
+<li>Write the setting on tape on the battery, so it's right at 3am.</li>
+</ol>
+</div>
+<div>
+<h3>Tips from the testing</h3>
+<ul>
+<li><b>Skip preheat</b> for dosing. Use it only to unclog a cold cart, and only on batteries with a low preheat voltage like the Zeus (1.8V).</li>
+<li><b>Weigh the cart</b> to learn what each puff delivers. See <a href="#weigh">the method below</a>.</li>
+<li><b>Keep a spare</b> cart and a charged battery by the bed.</li>
+<li><b>One cart, one mix.</b> Label each cart with its ratio so you never confuse a 1:1 with a 1:3.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="mix">
+<div class="wrap">
+<h2>Match the liquid strength to the device</h2>
+<p>Stronger hitting devices take a weaker mix. Ratios are DMT weight to carrier volume (1:3 = 1g DMT in 3ml PG). How to dissolve DMT safely is covered step by step in chapter 2 of the ClusterInfo guide; this table only covers which ratio suits which device.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Device</th><th>DMT : carrier</th><th>Carrier</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><b>510 ceramic cart</b></td><td>1:1 to 1:3</td><td>Pure PG, or PG with ≤20–30% VG</td><td>Small coil, small puffs. Stronger mix means fewer puffs. A 1:1 cart hits about like a 1:2–1:3 pod.</td></tr>
+<tr><td><b>Pod</b></td><td>1:2 to 1:3</td><td>About 80/20 PG/VG</td><td>Bigger coil makes more vapor per puff, and a little VG helps against leaks.</td></tr>
+<tr><td><b>RTA tank</b></td><td>About 1:1 (100:85:15) to 1:3</td><td>PG with ≤15–20% VG</td><td>Wick channels need thin liquid. 1:4 is reported as too weak.</td></tr>
+<tr><td><b>E-rig</b></td><td>No carrier</td><td>Dry load</td><td>Weigh each load instead.</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:20px">
+<div><h3 style="margin-top:0">PG or VG?</h3><p>DMT dissolves well in PG and poorly in VG. More VG makes liquid thicker (fewer leaks) but raises the risk of crystals, needs more heat, and hides the burnt taste that warns you it's too hot. Use nicotine-free, unflavored base.</p></div>
+<div><h3 style="margin-top:0">Crystals and cold</h3><p>Strong mixes (around 1:1 or stronger) can crystallize when cold. Seal the cart in a zip bag and warm it in hot water for 5 minutes, or keep it in an inside pocket. Store spare liquid sealed in the freezer.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="technique">
+<div class="wrap">
+<h2>Inhale slow, hold, then check</h2>
+<p>Technique matters as much as settings: a fast, short draw cools the coil, and an early exhale throws the dose away. The goal is always the least medicine that stops the attack. Start with one short, small draw to get a feel for it. It may take several puffs to abort, especially in a high-intensity attack.</p>
+<div class="steps" role="img" aria-label="Puff timeline: draw 2 to 3 seconds into the mouth, breathe deep into the lungs, hold 10 seconds or more, test exhale, wait 30 seconds and assess">
+<div class="s1" style="flex:2"><b>Breathe out</b><i>first</i></div>
+<div class="s2" style="flex:2.5"><b>Draw into mouth</b><i>2–3 s, button held</i></div>
+<div class="s3" style="flex:2"><b>Breathe in deep</b><i>straight to lungs</i></div>
+<div class="s2" style="flex:10"><b>Hold</b><i>10+ s, as long as comfortable</i></div>
+<div class="s3" style="flex:2"><b>Test exhale</b><i>little or no cloud</i></div>
+<div class="s4" style="flex:8"><b>Wait and assess</b><i>30 s, then repeat if pain remains</i></div>
+</div>
+<p class="cap">The standard puff, blocks drawn to time. Give it at least two good puffs before concluding the device isn't working.</p>
+<div class="grid2">
+<div>
+<h3>Start here: the short mouth draw</h3>
+<p>Sip gently into your mouth for 2–3 seconds, like a thick milkshake through a straw. Take the pen away, then breathe in deep so the vapor goes straight down into your lungs. Hold 10 seconds or more. This is the ClusterInfo method and the easiest for people who have never vaped. Whichever draw you use, the vapor has to reach the lungs: vapor held in the mouth does little.</p>
+<h3>If one puff isn't enough: the long lung draw</h3>
+<p>For a stronger hit when an attack doesn't break, use one slow, steady 3–6 second breath directly into the lungs, then hold 5–15 seconds. It suits open-airflow devices and RTAs. Let go of the button just before the end so the last air clears the chamber.</p>
+</div>
+<div>
+<h3>Read the vapor</h3>
+<ul>
+<li><b>Smooth, visible vapor, faint plastic taste:</b> right zone.</li>
+<li><b>Harsh, hot, burnt, coughing from heat, dark coil:</b> too hot. Drop 0.2V or 2W or 10°C.</li>
+<li><b>Thin vapor, tickly cough, crystals at the mouthpiece:</b> too cool. DMT is condensing in your throat or the device. Raise one step.</li>
+<li><b>Big cloud on exhale:</b> held too briefly, or too much VG.</li>
+</ul>
+<h3>Dial in before you need it</h3>
+<p>Do a practice session pain-free, with a sitter. Start at the lowest setting with 3-second draws, raise until the vapor gets a little harsh, then back off one step. Write down the setting. Testing the device first with plain PG costs no medicine and shows leaks.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="trouble">
+<div class="wrap">
+<h2>Troubleshooting the usual failures</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><b>Cart leaks</b></td><td>Overfilled, liquid down the center airway, mouthpiece not seated, very thin mix, stored on its side, heat or altitude changes</td><td>Fill along the tank wall to 1–2mm below the rim, press the cap fully home, stand upright 15 minutes before first use. Add 10–20% VG. Store upright. Test with plain PG first.</td></tr>
+<tr><td><b>Pod leaks</b></td><td>Large pod filled to the top, flooded coil, worn pod</td><td>Fill half to two-thirds. Close airflow while filling. Use about 80/20 PG/VG. Replace pods at the first weep.</td></tr>
+<tr><td><b>Vapor but no effect</b></td><td>Fixed or preset low-power pod, voltage too low, early exhale, too short a draw</td><td>Use an adjustable device and raise power. Lengthen draw, hold longer, check the exhale is near clear, take a second puff.</td></tr>
+<tr><td><b>No vapor</b></td><td>Battery locked or flat, dirty 510 contact, crystals blocking coil, dry coil</td><td>Five clicks to unlock on most pens. Charge. Wipe the 510 pin. Warm the cart. Wait for it to wick.</td></tr>
+<tr><td><b>Harsh, burnt taste</b></td><td>Too hot, chain-puffing a dry coil, burnt coil</td><td>Lower one step. Wait 30 seconds between puffs. A burnt coil stays burnt: replace the cart or coil.</td></tr>
+<tr><td><b>Clogged mouthpiece</b></td><td>DMT recrystallized when cold</td><td>Warm under your arm or in a zip bag in hot water. Draw without firing to clear it.</td></tr>
+<tr><td><b>Gurgling, spitting</b></td><td>Liquid flooded the airway</td><td>Blow gently through the cart, wipe the airway with a paper twist, then resume at a lower setting.</td></tr>
+<tr><td><b>RTA leaks after storage</b></td><td>Cold air shrinks then expands when warmed, pushing liquid out</td><td>Store at steady room temperature. If freezing, store upside down, move via the fridge, and keep it inverted until fully warm.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="safety">
+<div class="wrap grid2">
+<div>
+<h2>Safety</h2>
+<ul>
+<li><b>Check interactions first.</b> Never with lithium. MAOIs, SSRIs, SNRIs and triptans all need reading up first. Wait 24 hours after a triptan.</li>
+<li><b>Heart conditions:</b> DMT raises heart rate and blood pressure briefly. Talk to a doctor first.</li>
+<li><b>First time</b> pain-free, with a sober sitter. Sit or lie down every time.</li>
+<li><b>No driving</b> for at least 30 minutes after your last puff.</li>
+<li><b>Label the pen</b> and keep it away from children. It looks like any nicotine vape.</li>
+<li><b>Overheating isn't just waste:</b> combustion makes harsher, unknown byproducts. Stay in the window.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:6px">Battery safety</h3>
+<ul>
+<li>Use the charger and cable that came with the device, and don't leave it charging unattended overnight.</li>
+<li>For box mods with removable cells, replace any battery with a torn wrap, and never carry loose cells in a pocket with keys or coins.</li>
+<li>Don't run a coil below the ohm minimum your mod or battery lists.</li>
+<li>Keep a second charged battery by the bed. A flat pen mid-attack is the worst time to find out.</li>
+</ul>
+<div class="box p"><b>Call emergency services</b> (911 US, 112 EU, 999 UK) for a seizure, high fever, collapse, a racing irregular heartbeat with feeling very unwell, or symptoms getting rapidly worse. Tell them what was taken.</div>
+</div>
+</div>
+</section>
+
+<footer class="band" id="sources" style="border-top:2px solid var(--ink)">
+<div class="wrap">
+<h2>Sources</h2>
+<ol>
+<li>ClusterInfo: <a href="https://www.clusterinfo.org/en/guides/dmt-for-cluster-headaches">Aborting attacks with DMT</a> (preparation, technique, sitter and safety chapters).</li>
+<li>CHARC: <a href="https://github.com/CHARC-ORG/nndmt-ch-dose-estimator">nnDMT CH Abort Dose Estimator v1.0</a> (device temperature and efficiency tables). MIT license, not medical advice.</li>
+<li>ORG: Entheogen Vaporizer Guides; Cartridge Entheogen Vaporizers; RTA Vaporization Guide (community testing notes).</li>
+<li>ClusterBuds community advice on devices, mix ratios and inhale technique.</li>
+<li>Cart and battery maker pages: <a href="https://o2vape.com/product-category/vape-cartridges/">O2VAPE carts</a>, <a href="https://www.heliosupply.com/products/1ml-quartz-core-ceramic-xl-cartridge">Helio Quartz Core Ceramic XL</a>, <a href="https://www.alphagreenvape.com/">Alpha Green Vape</a>, <a href="https://www.yocanvaporizer.com/products/yocan-uni-pro-2-0">Yocan UNI Pro 2.0</a>, <a href="https://tvape.com/zeus-ion-pro.html">Zeus Ion Pro (TVape)</a>, <a href="https://vaping360.com/vape-products/o2vape-flip-ultra/">O2VAPE Flip Ultra (Vaping360)</a>, <a href="https://elementvape.com/hamilton-devices-ps1-vaporizer">Hamilton PS1 (Element Vape)</a>.</li>
+<li>CCELL Fino product page, <a href="https://www.ccell.com/battery/fino">ccell.com</a>.</li>
+<li>Vaporesso XROS 6 vs XROS 5 comparison, <a href="https://ecigone.co.uk/blogs/ecigone-blogs/vaporesso-xros-6-vs-xros-5">ecigone.co.uk</a>.</li>
+</ol>
+<p>Harm-reduction information only. Not medical advice. Draft for review by ClusterBuds; device specs change, so check yours against its manual.</p>
+</div>
+</footer>
+
+<script>
+{
+const MIN=100,MAX=280,pc=t=>((t-MIN)/(MAX-MIN)*100).toFixed(2)+'%';
+const Z=[[MIN,150,'Too cool','var(--cool)','var(--mute)'],[150,160,'','var(--emf)',''],[160,190,'Target','var(--em)','#fff'],[190,220,'Hot','var(--hot)','var(--pkink)'],[220,MAX,'Combustion','var(--red)','#fff']];
+document.getElementById('zones').innerHTML=Z.map(z=>`<span style="flex:${z[1]-z[0]};background:${z[3]};color:${z[4]}">${z[2]}</span>`).join('');
+const R=[['Fixed 11W pod (XROS 2/3)',125,135,''],['XROS Pro, 0.8Ω pod',148,156,''],['Ispire Daab, set',160,185,'ok'],['Ceramic cart 2.4–2.8V',165,185,'ok'],['Quartz cart 2.4–2.8V',175,190,'ok'],['Ceramic cart 3.0–3.4V',195,215,''],['Yocan Orbit 3.4V white',206,214,''],['Ceramic cart 3.6V+',230,250,'bad'],['Yocan Orbit 3.7V blue',230,238,'bad'],['Yocan Orbit 4.0V green',256,264,'bad']];
+document.getElementById('rows').innerHTML=R.map(r=>{const lab=r[2]-r[1]>10?`${r[1]}–${r[2]}`:`~${Math.round((r[1]+r[2])/2)}`;return `<div class="hr"><span>${r[0]}</span><div class="tr" style="--a:${pc(150)};--b:${pc(190)};--c:${pc(220)}"><div class="bar ${r[3]}" style="left:${pc(r[1])};width:calc(${pc(r[2])} - ${pc(r[1])})"></div></div><span class="v">${lab}°</span></div>`}).join('');
+document.getElementById('ticks').innerHTML=[100,130,160,190,220,250,280].map(t=>`<span style="left:${pc(t)}">${t}°C</span>`).join('');
+const VT=document.getElementById('vtab');
+if(VT){const f=v=>Math.min(4.2,v).toFixed(1);VT.innerHTML=[1.0,1.2,1.4,1.7,2.0,2.8].map(r=>`<tr><td>${r.toFixed(1)}Ω</td><td class="n">${f(Math.sqrt(4.1*r))}V</td><td class="n">${f(Math.sqrt(4.1*r))}–${f(Math.sqrt(5.6*r))}V</td><td class="n">about 4.1W</td></tr>`).join('');}
+const CF=document.getElementById('calc');
+if(CF){const g=id=>document.getElementById(id);const run=()=>{const r=+g('cr').value,a=+g('ca').value,b=+g('cb').value,n=Math.max(1,Math.round(+g('cn').value||1));const share=1/(1+r*1.04);const lost=(a-b)*1000;const o=g('co');
+if(!(a>0&&b>0)||lost<=0){o.textContent='Enter a before weight larger than the after weight.';return}
+const lp=lost/n,dp=lp*share;o.innerHTML='<b>about '+dp.toFixed(1)+' mg DMT per puff</b>'+lp.toFixed(1)+' mg liquid per puff × '+Math.round(share*100)+'% DMT share. '+lost.toFixed(0)+' mg liquid over '+n+' puffs'+(lost<20?'. Under 20mg total is within scale error: take more puffs before weighing.':'.');};
+CF.addEventListener('input',run);CF.addEventListener('submit',e=>e.preventDefault());run();}
+}
+</script>
+</body>
+</html>
