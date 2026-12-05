@@ -1,2 +1,36 @@
-# CH-Aborting-Vape-Device-Guide
-Devices used to abort cluster headache with alternative medicine
+# CH Aborting Vape Device Guide
+
+A harm-reduction guide for cluster headache patients on how to choose, set up and use vape devices (510 carts and batteries, pods, RTA tanks on box mods, e-rigs) to vaporize N,N-DMT for aborting attacks.
+
+**Not medical advice.** This guide covers device setup and inhalation technique only. It does not cover making or getting DMT. Read the safety and drug-interaction chapter of the [ClusterInfo DMT guide](https://www.clusterinfo.org/en/guides/dmt-for-cluster-headaches) before first use.
+
+## Read it
+
+The whole guide is one self-contained page: `index.html`. Open it in any browser, online or offline.
+
+When GitHub Pages is turned on for this repository (Settings → Pages → Deploy from a branch → `main` / root), the guide is live at:
+
+https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/
+
+## Contents
+
+- Heat-zone chart: where common setups land between "too cool" and "combustion"
+- Volts, watts and ohms in plain terms
+- Device families: 510 carts, pods, RTA tanks, e-rigs
+- 510 carts and batteries in depth, with a per-puff weighing calculator
+- Mix ratios by device
+- Inhale and hold technique
+- Troubleshooting and safety
+
+## Contributing
+
+Corrections are welcome, especially device specs marked **Check** in the guide. Open an issue or a pull request that edits `index.html`, and include a source (a maker page, manual or your own measurements) for any spec you change.
+
+## Related
+
+- [nnDMT CH Abort Dose Estimator](https://github.com/CHARC-ORG/nndmt-ch-dose-estimator): the source of the device temperature estimates
+- [ClusterInfo.org](https://www.clusterinfo.org/en)
+
+## License
+
+MIT, see [LICENSE](LICENSE). Harm-reduction information only, not medical advice.
