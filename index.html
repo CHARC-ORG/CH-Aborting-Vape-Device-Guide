@@ -53,10 +53,19 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--emf);outline:2px 
 .cap{font-style:italic;color:var(--mute);font-size:14px;margin-top:10px;max-width:none}
 .alt{background:var(--panel)}
 th{color:var(--em)}
-.dev{border-top-color:var(--em)!important}
 footer b,.lede b{color:var(--ink)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 40px}
-.dev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;border-bottom:2px solid var(--em)}
+.tabs button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--em);color:var(--bg);border-color:var(--em)}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.js .panel[hidden]{display:none}
+.panel{padding-top:8px}
+.panel>h3:first-of-type,.panel .more{margin-top:24px}
+.dev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;padding:22px 0}
+.dev svg{max-height:340px}
+.dev dl{grid-template-columns:8em minmax(0,1fr)!important;gap:8px 16px!important}
+.dev p{max-width:75ch}
 .dev svg{width:100%;height:auto;color:var(--ink)}
 .dev h3{margin-top:0}
 .dev dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
@@ -70,9 +79,10 @@ th{font-weight:700;border-bottom:2px solid var(--ink)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
 .steps{display:flex;gap:4px;margin:18px 0 6px}
+.steps>div{min-width:118px}
 .steps div{padding:12px 10px;font-size:14px;line-height:1.3;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
 .steps b{font-size:15px;display:block}
-.steps i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.steps i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:break-word}
 .s1{background:var(--cool)}
 .s2{background:var(--em);color:var(--bg)}
 .s3{background:var(--panel);border:1px solid var(--line)}
@@ -95,8 +105,9 @@ li{margin-bottom:5px}
 .box{border-left:6px solid var(--em);padding:6px 0 6px 16px;margin:18px 0}
 .box.p{border-color:var(--red)}
 footer{font-size:14px;color:var(--mute)}
-@media(max-width:700px){.dev{grid-template-columns:96px minmax(0,1fr);gap:14px}.steps{flex-direction:column}.steps div{min-height:0;flex-direction:row;align-items:baseline;gap:10px;flex:none!important}}
-@media(max-width:600px){.scale,.hr{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em}.hr{font-size:13px}.zones span{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
+@media(max-width:980px){.steps{flex-direction:column}.steps>div{min-width:0;min-height:0!important;flex:none!important;flex-direction:row!important;align-items:baseline;justify-content:space-between!important;gap:12px}.steps i{text-align:right}}
+@media(max-width:700px){.dev{grid-template-columns:96px minmax(0,1fr);gap:14px}.dev dl{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.dev dd{margin-bottom:8px}.tabs button{flex:1 1 40%;font-size:15px;padding:8px}}
+@media(max-width:600px){.scale,.hr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em}.ticks .alt2{display:none}.hr{font-size:13px}.zones span{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -121,7 +132,7 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#summary">Summary</a><a href="#power">Volts, watts and ohms</a><a href="#devices">Devices</a><a href="#carts">510 carts and batteries</a><a href="#mix">Mix ratios</a><a href="#technique">Inhale and hold</a><a href="#trouble">Troubleshooting</a><a href="#safety">Safety</a><a href="#sources">Sources</a>
+<a href="#summary">Summary</a><a href="#power">Volts, watts and ohms</a><a href="#devices">Devices</a><a href="#carts">510 carts and batteries</a><a href="#coils">RTA coils and mods</a><a href="#orbit">Yocan Orbit</a><a href="#mix">Mix ratios</a><a href="#technique">Inhale and hold</a><a href="#trouble">Troubleshooting</a><a href="#safety">Safety</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band" id="summary">
@@ -163,10 +174,10 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="devices">
 <div class="wrap">
 <h2>Choosing and setting up your device</h2>
-<p>Four device families work. Each one is shown with the settings to start from and its usual failure.</p>
+<p>Four device families work. Pick a tab to see the settings to start from and the usual failure.</p>
 
-<div class="grid2">
-
+<div class="tabs" role="tablist" aria-label="Device types"><button type="button" role="tab" id="t-d-510" aria-controls="d-510" aria-selected="true">510 cart + battery</button><button type="button" role="tab" id="t-d-pod" aria-controls="d-pod" aria-selected="false">Pod systems</button><button type="button" role="tab" id="t-d-rta" aria-controls="d-rta" aria-selected="false">RTA tank + mod</button><button type="button" role="tab" id="t-d-erig" aria-controls="d-erig" aria-selected="false">E-rigs and Yocan Orbit</button></div>
+<div class="panel" role="tabpanel" id="d-510" aria-labelledby="t-d-510">
 <article class="dev">
 <svg viewBox="0 0 150 330" role="img" aria-label="510 cartridge screwed onto a pen battery">
 <rect x="56" y="8" width="38" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
@@ -193,7 +204,8 @@ footer{font-size:14px;color:var(--mute)}
 </dl>
 </div>
 </article>
-
+</div>
+<div class="panel" role="tabpanel" id="d-pod" aria-labelledby="t-d-pod">
 <article class="dev">
 <svg viewBox="0 0 150 330" role="img" aria-label="Pod vape with coil resistance and power setting">
 <path d="M58 14h34l10 92H48z" fill="var(--panel)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
@@ -217,7 +229,20 @@ footer{font-size:14px;color:var(--mute)}
 </dl>
 </div>
 </article>
+<h3 id="ptable">Pod systems: estimated temperature at default wattage</h3>
+<div class="scroll"><table>
+<thead><tr><th>Device</th><th class="n">0.4Ω</th><th class="n">0.6Ω</th><th class="n">0.8Ω</th><th class="n">1.0Ω</th><th>Rating</th></tr></thead>
+<tbody>
+<tr><td>XROS Pro (5–28W adj.)</td><td class="n">~179°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
+<tr><td>Xlim SQ2 (5–30W adj.)</td><td class="n">~193°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
+<tr><td>SMOK Nord 5 (5–80W adj.)</td><td class="n">~238°C</td><td class="n">~206°C</td><td class="n">~179°C</td><td class="n">~152°C</td><td>Manual adjust needed</td></tr>
+<tr><td>XROS 3 / 2 (11W fixed)</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td>Borderline: thin vapor means underheating</td></tr>
+</tbody></table></div>
+<p class="cap">From the estimator's pod table, which rates the fixed 11W XROS "Adequate". It sits at the low edge, so judge it by the vapor: thin vapor or no effect means move to an adjustable device.</p>
 
+
+</div>
+<div class="panel" role="tabpanel" id="d-rta" aria-labelledby="t-d-rta">
 <article class="dev">
 <svg viewBox="0 0 150 330" role="img" aria-label="Rebuildable tank atomizer on a box mod">
 <rect x="62" y="6" width="26" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
@@ -240,12 +265,15 @@ footer{font-size:14px;color:var(--mute)}
 <dl>
 <dt>Set to</dt><dd>TC mode, SS316 coil. Community settings: 12–15W at 140–150°C on small mesh tanks (Profile M: 14W at 150°C after a 50W preheat to 138°C). Change one value at a time.</dd>
 <dt>Mix</dt><dd>About 100:85:15 DMT:PG:VG, up to 1:3. Keep VG at 15–20% or less: thicker liquid starves the wick, and VG masks the burnt taste that warns you.</dd>
+<dt>Coils</dt><dd>Wire, builds, and mods without TC: see <a href="#coils">RTA coils and mods</a>.</dd>
 <dt>Tanks named</dt><dd>Steam Crave Meson, Wotofo Profile M / X, Hellvape DRM / Dead Rabbit 3, Osiris Mini.</dd>
 <dt>Fails by</dt><dd>Temperature swings in storage (air expands and pushes liquid out), old wicks, too much VG.</dd>
 </dl>
 </div>
 </article>
-
+<p class="more">Coil wire, builds, and mods that only set watts or volts: <a href="#coils">RTA coils and mods</a>.</p>
+</div>
+<div class="panel" role="tabpanel" id="d-erig" aria-labelledby="t-d-erig">
 <article class="dev">
 <svg viewBox="0 0 150 330" role="img" aria-label="E-rig with glass top and heated cup">
 <path d="M66 8h18v60c18 6 28 22 28 40 0 26-17 44-37 44s-37-18-37-44c0-18 10-34 28-40z" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>
@@ -261,26 +289,48 @@ footer{font-size:14px;color:var(--mute)}
 <h3>E-rigs and TC wax devices <span class="verdict">Home use</span></h3>
 <p>A heated cup or chamber you load with dry DMT. No liquid, so no leaks or mixing, and a scale tells you exactly what went in. Bulky and pricier.</p>
 <dl>
-<dt>Set to</dt><dd>Ispire Daab 160–185°C (best path: all glass, true TC). Dr. Dabber Switch levels 6–9. Puffco Peak Pro and Focus V Carta 2: lowest preset. Yocan Orbit: 3.4V white LED only; blue 3.7V and green 4.0V combust it.</dd>
+<dt>Set to</dt><dd>Ispire Daab 160–185°C (best path: all glass, true TC). Dr. Dabber Switch levels 6–9. Puffco Peak Pro and Focus V Carta 2: lowest preset. Yocan Orbit: 3.4V white LED only; blue 3.7V and green 4.0V combust it. <a href="#orbit">More on the Orbit</a>.</dd>
 <dt>Load</dt><dd>Weigh each load on a 0.001g scale. Pre-melt: fire 3–4 seconds so the powder melts before you inhale, and never inhale unmelted powder.</dd>
 <dt>Fails by</dt><dd>Hot settings (most presets are built for cannabis), hot-start vapor loss, crystals condensing on cool glass.</dd>
 </dl>
 </div>
 </article>
-
+<h3 id="orbit">Yocan Orbit in detail</h3>
+<div class="grid2">
+<div>
+<p>The Orbit is a popular, affordable wax pen (about $60) that many patients already own. It has a coil-less quartz cup with loose quartz "terp pearls" that roll around in the airflow and spread the heat. It has a 1,700mAh battery, USB-C charging, a preheat function, and three fixed voltage levels shown by LED colour.</p>
+<p>The problem for DMT: even the lowest level is borderline hot. The estimator puts it at about 210°C, above the 160–190°C target, and the two higher levels destroy most of the dose. It works if you keep it on white and manage the heat with your draw.</p>
+<h3>Using it for an abort</h3>
+<ol>
+<li>Set it to <b>white (3.4V)</b> and leave it there. Never use blue or green for DMT.</li>
+<li>Weigh a small load on a 0.001g scale and drop it into the cold cup. Put the cap back on.</li>
+<li>Pre-melt: fire for 3–4 seconds without inhaling so the powder melts. Never inhale unmelted powder.</li>
+<li>Draw slowly while firing. A slow, steady pull keeps more air moving over the cup and holds the temperature down.</li>
+<li>Release the button if the vapor turns harsh, or fire in short bursts rather than one long press. <span class="chk">Check</span></li>
+<li>Hold and wait as usual, and re-weigh the cup once cool to see what you actually used.</li>
+</ol>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>LED / setting</th><th class="n">Voltage</th><th class="n">Est. temp</th><th class="n">Efficiency</th><th>Use for DMT</th></tr></thead>
+<tbody>
+<tr><td>White</td><td class="n">3.4V</td><td class="n">~210°C</td><td class="n">0.71</td><td>Only usable setting</td></tr>
+<tr><td>Blue</td><td class="n">3.7V</td><td class="n">~234°C</td><td class="n">0.55</td><td>Avoid: combustion</td></tr>
+<tr><td>Green</td><td class="n">4.0V</td><td class="n">~260°C</td><td class="n">0.38</td><td>Avoid: most of the dose destroyed</td></tr>
+</tbody></table></div>
+<p class="cap">From the CHARC estimator. Efficiency is the modelled share of the load that reaches you as intact vapor. For comparison, the Ispire Daab scores 0.94. LED colours follow the estimator. <span class="chk">Check</span> them against your manual, since body colours vary.</p>
+<h3>Watch out for</h3>
+<ul>
+<li><b>Preheat:</b> leave it off for DMT. It runs at the selected voltage, so it adds heat you don't need.</li>
+<li><b>Chain hits:</b> the quartz stays hot. Wait 30 seconds between pulls so you don't start the next one already too hot.</li>
+<li><b>Cleaning:</b> wipe the cup and pearls with a cotton swab while slightly warm. The silicone parts trap residue, which makes leftover DMT hard to recover.</li>
+<li><b>Better options</b> if you're buying new: a true temperature-control e-rig (Ispire Daab, Dr. Dabber Switch) or a 510 cart setup.</li>
+</ul>
+</div>
 </div>
 
-<h3 id="ptable">Pod systems: estimated temperature at default wattage</h3>
-<div class="scroll"><table>
-<thead><tr><th>Device</th><th class="n">0.4Ω</th><th class="n">0.6Ω</th><th class="n">0.8Ω</th><th class="n">1.0Ω</th><th>Rating</th></tr></thead>
-<tbody>
-<tr><td>XROS Pro (5–28W adj.)</td><td class="n">~179°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
-<tr><td>Xlim SQ2 (5–30W adj.)</td><td class="n">~193°C</td><td class="n">~171°C</td><td class="n">~152°C</td><td class="n">~134°C</td><td>Recommended</td></tr>
-<tr><td>SMOK Nord 5 (5–80W adj.)</td><td class="n">~238°C</td><td class="n">~206°C</td><td class="n">~179°C</td><td class="n">~152°C</td><td>Manual adjust needed</td></tr>
-<tr><td>XROS 3 / 2 (11W fixed)</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td class="n">~130°C</td><td>Borderline: thin vapor means underheating</td></tr>
-</tbody></table></div>
-<p class="cap">From the estimator's pod table, which rates the fixed 11W XROS "Adequate". It sits at the low edge, so judge it by the vapor: thin vapor or no effect means move to an adjustable device.</p>
 
+</div>
 <h3>Other devices</h3>
 <p><b>E-mesh RDAs</b> (drip onto a mesh strip) are efficient and easy to clean, but they're open drippers, so they aren't handy at 3am. <b>Disposable pre-filled pens</b> work, but their strength is unknown: start with a tiny puff. <b>Cotton-wick carts, glass pipes and torches</b> give uncontrolled heat and burn much of the dose. Avoid them.</p>
 </div>
@@ -425,7 +475,78 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </section>
 
-<section class="band" id="mix">
+<section class="band" id="coils" style="border-top:2px solid var(--line)">
+<div class="wrap">
+<h2>RTA coils, and mods without temperature control</h2>
+<p>An RTA's heat comes from the coil you put in it and the mod that powers it. Temperature control (TC) is the easiest and most forgiving way to run DMT, but plenty of patients have a mod that only offers watts, or only volts. Each can work if the coil suits the mod.</p>
+
+<h3>Coil wire: what to buy</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Wire</th><th>TC mode</th><th>Watt mode</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>Stainless steel SS316L</b></td><td>Yes</td><td>Yes</td><td>First choice. Works in both modes, so you can switch later. What ORG uses in every tested build.</td></tr>
+<tr><td><b>Nichrome Ni80</b></td><td>No</td><td>Yes</td><td>Heats fast. Fine on watt-only mods.</td></tr>
+<tr><td><b>Kanthal A1</b></td><td>No</td><td>Yes</td><td>Slower to heat, cheap. Watt-only mods.</td></tr>
+<tr><td><b>Nickel Ni200</b></td><td>Only</td><td>Never</td><td>TC only. Overheats dangerously in watt mode.</td></tr>
+<tr><td><b>Titanium</b></td><td>Only</td><td>Never</td><td>Avoid. Overheated titanium forms titanium dioxide.</td></tr>
+</tbody></table></div>
+
+<div class="grid2" style="margin-top:18px">
+<div>
+<h3 style="margin-top:0">Mesh or round wire?</h3>
+<p><b>Mesh</b> strips (Wotofo Profile M, NexMESH SS316) are the easiest: drop them in, wick, done. Low mass, so they heat and cool fast and stay even. Usually 0.15–0.2Ω.</p>
+<p><b>Round coils</b> (simple wraps or "pirate" / fused-clapton styles) take more skill but suit dual-coil decks like the Dead Rabbit 3, Osiris Mini and Blaze. Builds from ORG testing:</p>
+<ul>
+<li>Dual (26G+32G)×2+32G SS316 pirate coil, 5 wraps on a 3mm rod: about 0.11–0.14Ω after burn-in (DR3, Osiris Mini).</li>
+<li>Same wire, 6 wraps, 82mm legs: about 0.14Ω (Blaze Max).</li>
+<li>Single 30G×4+38G SS316, 6.5 wraps: Steam Crave Meson.</li>
+</ul>
+<p>Thin wire (30G and finer) breaks when you re-wick. Use 26–28G cores for anything you'll re-wick often.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Building and wicking, in order</h3>
+<ol>
+<li>Install the coil and check the reading on the mod. Stay above the mod's minimum resistance.</li>
+<li><b>Dry burn before wicking:</b> pulse at low watts and watch it glow. It should glow evenly from the centre out, with no hot spots. Pinch hot spots with ceramic tweezers.</li>
+<li>Let it cool to room temperature. In TC mode, <b>lock the resistance</b> now, cold.</li>
+<li>Wick with clean cotton, fluffed and cut to the juice ports. Don't over-pack.</li>
+<li>Prime: drip the mix onto the cotton until saturated, then fill the tank.</li>
+<li>Never fire a dry wick. Burnt cotton ruins the taste and the dose.</li>
+<li>Re-wick every 2–4ml in watt mode. In TC mode a wick usually lasts a full tank or more.</li>
+</ol>
+</div>
+</div>
+
+<h3>Three kinds of mod, three ways to set them</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mod type</th><th>How heat is set</th><th>Coil to use</th><th>Start at</th><th>Risk</th></tr></thead>
+<tbody>
+<tr><td><b>Temperature control (TC)</b></td><td>Set °C and a watt ceiling; the mod holds the coil temperature</td><td>SS316, any resistance the mod accepts</td><td>140–150°C, with a watt ceiling of 12–15W (mesh) or 25–35W (dual round)</td><td>Lowest. A drying wick can't scorch.</td></tr>
+<tr><td><b>Watt mode only</b></td><td>Set watts; the mod adjusts voltage for the coil's resistance</td><td>SS316, Ni80 or Kanthal</td><td>Start below what TC users set and work up. Testers report around 12–14W on mesh and up to 38W on dual round coils with dilute mixes <span class="chk">Check</span></td><td>Medium. Temperature climbs if the wick dries or you draw fast. Raise 1–2W at a time.</td></tr>
+<tr><td><b>Voltage only</b> (variable-voltage pens and 510 batteries)</td><td>Set volts; watts depend on the coil</td><td>Higher resistance, about 1.0–1.8Ω, usually an MTL tank</td><td>Use the calculator: aim for about 8–12W</td><td>Medium. Sub-ohm coils need lower volts than these devices offer, and draw too much current.</td></tr>
+<tr><td><b>Mechanical / unregulated</b></td><td>Raw battery voltage, no electronics</td><td>n/a</td><td>n/a</td><td><b>Don't use.</b> No heat control and no short-circuit protection.</td></tr>
+</tbody></table></div>
+<p class="cap">In watt mode nothing caps the temperature, so the coil runs hotter as the wick dries or the mix gets stronger. Raise 1–2W at a time and back off at the first harsh or burnt note. Watt-mode settings come from ORG testers' notes.</p>
+
+<div class="grid2" style="margin-top:18px">
+<div>
+<h3 style="margin-top:0">Why voltage-only devices need high-ohm coils</h3>
+<p>Watts = volts × volts ÷ ohms. A 0.15Ω mesh coil needs only about 1.4V to reach 13W, but most voltage-only devices start around 1.8–3.0V. At 3.0V that coil would get 60W and pull 20 amps, which scorches the DMT and can overload the battery.</p>
+<p>A 1.2Ω coil at 3.3V gives about 9W at under 3 amps, comfortably in range. So on a voltage-only device, build or buy a coil of about 1.0–1.8Ω. MTL tanks (Siren, BSKR Mini) are made for this, but ORG hasn't tested them with DMT yet.</p>
+<p><b>Battery current:</b> amps = volts ÷ ohms. Keep it under the continuous rating of your mod or cell, often 10–20A for a single 18650. Built-in pen batteries are usually far lower. <span class="chk">Check</span> your device's limit.</p>
+</div>
+<form class="calc" id="ccalc" aria-label="Coil power calculator">
+<label for="kr">Coil resistance (Ω)</label><input id="kr" type="number" step="0.01" min="0.05" inputmode="decimal" value="1.2">
+<label for="kv">Voltage set on the device (V)</label><input id="kv" type="number" step="0.1" min="0.5" inputmode="decimal" value="3.3">
+<label for="kw">Target watts (W)</label><input id="kw" type="number" step="0.5" min="1" inputmode="decimal" value="10">
+<output id="ko" aria-live="polite"></output>
+<p class="cap" style="margin:0">Calculates power and current only. Temperature also depends on coil mass, wick and airflow.</p>
+</form>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="mix">
 <div class="wrap">
 <h2>Match the liquid strength to the device</h2>
 <p>Stronger hitting devices take a weaker mix. Ratios are DMT weight to carrier volume (1:3 = 1g DMT in 3ml PG). How to dissolve DMT safely is covered step by step in chapter 2 of the ClusterInfo guide; this table only covers which ratio suits which device.</p>
@@ -444,7 +565,7 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </section>
 
-<section class="band alt" id="technique">
+<section class="band" id="technique">
 <div class="wrap">
 <h2>Inhale slow, hold, then check</h2>
 <p>Technique matters as much as settings: a fast, short draw cools the coil, and an early exhale throws the dose away. The goal is always the least medicine that stops the attack. Start with one short, small draw to get a feel for it. It may take several puffs to abort, especially in a high-intensity attack.</p>
@@ -456,7 +577,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="s3" style="flex:2"><b>Test exhale</b><i>little or no cloud</i></div>
 <div class="s4" style="flex:8"><b>Wait and assess</b><i>30 s, then repeat if pain remains</i></div>
 </div>
-<p class="cap">The standard puff, blocks drawn to time. Give it at least two good puffs before concluding the device isn't working.</p>
+<p class="cap">The standard puff. On wide screens the blocks are drawn to time. Give it at least two good puffs before concluding the device isn't working.</p>
 <div class="grid2">
 <div>
 <h3>Start here: the short mouth draw</h3>
@@ -479,7 +600,7 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </section>
 
-<section class="band" id="trouble">
+<section class="band alt" id="trouble">
 <div class="wrap">
 <h2>Troubleshooting the usual failures</h2>
 <div class="scroll"><table class="stack">
@@ -497,7 +618,7 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </section>
 
-<section class="band alt" id="safety">
+<section class="band" id="safety">
 <div class="wrap grid2">
 <div>
 <h2>Safety</h2>
@@ -546,7 +667,7 @@ const Z=[[MIN,150,'Too cool','var(--cool)','var(--mute)'],[150,160,'','var(--okf
 document.getElementById('zones').innerHTML=Z.map(z=>`<span style="flex:${z[1]-z[0]};background:${z[3]};color:${z[4]}">${z[2]}</span>`).join('');
 const R=[['Fixed 11W pod (XROS 2/3)',125,135,''],['XROS Pro, 0.8Ω pod',148,156,''],['Ispire Daab, set',160,185,'ok'],['Ceramic cart 2.4–2.8V',165,185,'ok'],['Quartz cart 2.4–2.8V',175,190,'ok'],['Ceramic cart 3.0–3.4V',195,215,''],['Yocan Orbit 3.4V white',206,214,''],['Ceramic cart 3.6V+',230,250,'bad'],['Yocan Orbit 3.7V blue',230,238,'bad'],['Yocan Orbit 4.0V green',256,264,'bad']];
 document.getElementById('rows').innerHTML=R.map(r=>{const lab=r[2]-r[1]>10?`${r[1]}–${r[2]}`:`~${Math.round((r[1]+r[2])/2)}`;return `<div class="hr"><span>${r[0]}</span><div class="tr" style="--a:${pc(150)};--b:${pc(190)};--c:${pc(220)}"><div class="bar ${r[3]}" style="left:${pc(r[1])};width:calc(${pc(r[2])} - ${pc(r[1])})"></div></div><span class="v">${lab}°</span></div>`}).join('');
-document.getElementById('ticks').innerHTML=[100,130,160,190,220,250,280].map(t=>`<span style="left:${pc(t)}">${t}°C</span>`).join('');
+document.getElementById('ticks').innerHTML=[100,130,160,190,220,250,280].map((t,i)=>`<span class="${i%2?'alt2':''}" style="left:${pc(t)}">${t}°${i%2?'':'C'}</span>`).join('');
 const VT=document.getElementById('vtab');
 if(VT){const f=v=>Math.min(4.2,v).toFixed(1);VT.innerHTML=[1.0,1.2,1.4,1.7,2.0,2.8].map(r=>`<tr><td>${r.toFixed(1)}Ω</td><td class="n">${f(Math.sqrt(4.1*r))}V</td><td class="n">${f(Math.sqrt(4.1*r))}–${f(Math.sqrt(5.6*r))}V</td><td class="n">about 4.1W</td></tr>`).join('');}
 const CF=document.getElementById('calc');
@@ -554,6 +675,18 @@ if(CF){const g=id=>document.getElementById(id);const run=()=>{const r=+g('cr').v
 if(!(a>0&&b>0)||lost<=0){o.textContent='Enter a before weight larger than the after weight.';return}
 const lp=lost/n,dp=lp*share;o.innerHTML='<b>about '+dp.toFixed(1)+' mg DMT per puff</b>'+lp.toFixed(1)+' mg liquid per puff × '+Math.round(share*100)+'% DMT share. '+lost.toFixed(0)+' mg liquid over '+n+' puffs'+(lost<20?'. Under 20mg total is within scale error: take more puffs before weighing.':'.');};
 CF.addEventListener('input',run);CF.addEventListener('submit',e=>e.preventDefault());run();}
+const KC=document.getElementById('ccalc');
+if(KC){const g=id=>document.getElementById(id);const run=()=>{const r=+g('kr').value,v=+g('kv').value,w=+g('kw').value,o=g('ko');
+if(!(r>0)){o.textContent='Enter the coil resistance.';return}
+let h='';if(v>0){const W=v*v/r,A=v/r;h+='<b>'+W.toFixed(1)+' W at '+A.toFixed(1)+' A</b>'+(W>40?'Far too much power for DMT. ':W>15&&r>0.3?'High for a single higher-ohm coil: expect harsh vapor. ':'')+(A>10?'Current above 10A: check your battery\'s continuous rating. ':'')}
+if(w>0)h+='For '+w+' W on this coil, set about '+Math.sqrt(w*r).toFixed(2)+' V ('+(Math.sqrt(w*r)/r).toFixed(1)+' A).';o.innerHTML=h;};
+KC.addEventListener('input',run);KC.addEventListener('submit',e=>e.preventDefault());run();}
+const TB=[...document.querySelectorAll('.tabs [role=tab]')];
+if(TB.length){document.documentElement.classList.add('js');const show=id=>{TB.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})};
+TB.forEach((t,i)=>{t.addEventListener('click',()=>show(t.getAttribute('aria-controls')));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=TB[(i+d+TB.length)%TB.length];n.focus();show(n.getAttribute('aria-controls'))}})});
+const fromHash=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));const pn=el&&el.closest('.panel');show(pn?pn.id:TB[0].getAttribute('aria-controls'));if(pn)el.scrollIntoView()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));const pn=el&&el.closest('.panel');if(pn)show(pn.id)});
+window.addEventListener('hashchange',fromHash);fromHash();}
 }
 </script>
 </body>
