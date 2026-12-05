@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClusterBuds Vape Setup Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* VOICE clinical harm-reduction leaflet, calm and exact, like clusterinfo.org guides
    IDEA a medicine-box insert: device settings printed like a dosing label
    PICTURE the temperature window: every common setup plotted on one heat scale, too cool / target / too hot
-   COLOUR white ground, black ink, emerald for the target window, pale pink panels, red only for combustion
-   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   COLOUR ClusterBuds brand: night violet ground, cream ink, lightning yellow accent, mint only for the target window, red for combustion
+   TYPE Russo One uppercase display (like the ClusterBuds wordmark) + Barlow text
    LAYOUT title band then full-width heat chart; phone stacks title, chart, then sections */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111,#e9f2ee);--mute:light-dark(#4b5551,#9fb3aa);--em:light-dark(#00875a,#2fd49a);--emf:light-dark(#d9f4e8,#0c3324);--pk:light-dark(#ffd6e0,#3a1a24);--pkink:light-dark(#7a1030,#ffc2d1);--red:light-dark(#c8102e,#ff5c6c);--cool:light-dark(#cfd8dc,#28343a);--hot:light-dark(#ffb3a7,#5a2a24);--line:light-dark(#d6dcd9,#1f3a2f);--panel:light-dark(#f4f7f5,#0a2219)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1a1429;--ink:#ede1cb;--mute:#ab9fba;--em:#f5c518;--emf:#3a3016;--ok:#4fd1a0;--okf:#1d3a35;--pk:#3d2344;--pkink:#ffcadb;--red:#ff5468;--cool:#3a3f57;--hot:#6e3b2c;--line:#3a3150;--panel:#221a36}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1,h2{font-family:"Russo One",Barlow,system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+h1{color:var(--ink)}
+h1::after{content:"";display:block;width:64px;height:6px;margin-top:16px;background:var(--em);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
 h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
-h3{font-size:20px;margin:22px 0 8px}
+h3{font-size:21px;margin:22px 0 8px}
 p{margin:0 0 12px;max-width:70ch}
 a{color:var(--em)}
 .top{border-top:10px solid var(--em)}
@@ -42,15 +43,18 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--emf);outline:2px 
 .zones{position:relative;height:30px;display:flex;font-size:13px;font-weight:700}
 .zones span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .hr{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
-.hr .tr{position:relative;height:20px;background:linear-gradient(90deg,var(--cool) 0 var(--a),var(--emf) var(--a) var(--b),color-mix(in srgb,var(--hot) 45%,transparent) var(--b) var(--c),color-mix(in srgb,var(--red) 18%,transparent) var(--c))}
+.hr .tr{position:relative;height:20px;background:linear-gradient(90deg,var(--cool) 0 var(--a),var(--okf) var(--a) var(--b),color-mix(in srgb,var(--hot) 45%,transparent) var(--b) var(--c),color-mix(in srgb,var(--red) 18%,transparent) var(--c))}
 .hr .bar{position:absolute;top:3px;height:14px;border-radius:7px;background:var(--ink)}
-.hr .bar.ok{background:var(--em)}
+.hr .bar.ok{background:var(--ok)}
 .hr .bar.bad{background:var(--red)}
 .hr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--mute)}
 .ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .cap{font-style:italic;color:var(--mute);font-size:14px;margin-top:10px;max-width:none}
 .alt{background:var(--panel)}
+th{color:var(--em)}
+.dev{border-top-color:var(--em)!important}
+footer b,.lede b{color:var(--ink)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 40px}
 .dev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
 .dev svg{width:100%;height:auto;color:var(--ink)}
@@ -70,8 +74,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .steps b{font-size:15px;display:block}
 .steps i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .s1{background:var(--cool)}
-.s2{background:var(--em);color:#fff}
-.s3{background:var(--emf)}
+.s2{background:var(--em);color:var(--bg)}
+.s3{background:var(--panel);border:1px solid var(--line)}
 .s4{background:var(--pk);color:var(--pkink)}
 .formula{font-size:22px;font-weight:800;margin:10px 0}
 ul,ol{padding-left:1.2em;margin:0 0 12px;max-width:70ch}
@@ -195,7 +199,7 @@ footer{font-size:14px;color:var(--mute)}
 <path d="M58 14h34l10 92H48z" fill="var(--panel)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
 <path d="M52 60h46l4 46H48z" fill="#e8a33d" opacity=".55"/>
 <rect x="64" y="80" width="22" height="22" rx="3" fill="var(--em)"/>
-<text x="75" y="95" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">0.8Ω</text>
+<text x="75" y="95" font-size="9" text-anchor="middle" fill="var(--bg)" font-weight="700">0.8Ω</text>
 <rect x="44" y="106" width="62" height="214" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <rect x="56" y="134" width="38" height="26" rx="3" fill="currentColor"/>
 <text x="75" y="151.5" font-size="11" text-anchor="middle" fill="var(--bg)" font-weight="700">11W</text>
@@ -538,7 +542,7 @@ footer{font-size:14px;color:var(--mute)}
 <script>
 {
 const MIN=100,MAX=280,pc=t=>((t-MIN)/(MAX-MIN)*100).toFixed(2)+'%';
-const Z=[[MIN,150,'Too cool','var(--cool)','var(--mute)'],[150,160,'','var(--emf)',''],[160,190,'Target','var(--em)','#fff'],[190,220,'Hot','var(--hot)','var(--pkink)'],[220,MAX,'Combustion','var(--red)','#fff']];
+const Z=[[MIN,150,'Too cool','var(--cool)','var(--mute)'],[150,160,'','var(--okf)',''],[160,190,'Target','var(--ok)','var(--bg)'],[190,220,'Hot','var(--hot)','var(--pkink)'],[220,MAX,'Combustion','var(--red)','#fff']];
 document.getElementById('zones').innerHTML=Z.map(z=>`<span style="flex:${z[1]-z[0]};background:${z[3]};color:${z[4]}">${z[2]}</span>`).join('');
 const R=[['Fixed 11W pod (XROS 2/3)',125,135,''],['XROS Pro, 0.8Ω pod',148,156,''],['Ispire Daab, set',160,185,'ok'],['Ceramic cart 2.4–2.8V',165,185,'ok'],['Quartz cart 2.4–2.8V',175,190,'ok'],['Ceramic cart 3.0–3.4V',195,215,''],['Yocan Orbit 3.4V white',206,214,''],['Ceramic cart 3.6V+',230,250,'bad'],['Yocan Orbit 3.7V blue',230,238,'bad'],['Yocan Orbit 4.0V green',256,264,'bad']];
 document.getElementById('rows').innerHTML=R.map(r=>{const lab=r[2]-r[1]>10?`${r[1]}–${r[2]}`:`~${Math.round((r[1]+r[2])/2)}`;return `<div class="hr"><span>${r[0]}</span><div class="tr" style="--a:${pc(150)};--b:${pc(190)};--c:${pc(220)}"><div class="bar ${r[3]}" style="left:${pc(r[1])};width:calc(${pc(r[2])} - ${pc(r[1])})"></div></div><span class="v">${lab}°</span></div>`}).join('');
