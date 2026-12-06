@@ -127,6 +127,7 @@ footer{font-size:14px;color:var(--mute)}
 <div id="rows"></div>
 <div class="scale"><span></span><div class="ticks" id="ticks"></div><span></span></div>
 <p class="cap">Modelled estimates from nnDMT CH Abort Dose Estimator v1.0, not measurements. Target window about 160 to 190°C. Below about 150°C little DMT vaporizes; above about 220°C it starts to combust. <span class="chk">Check</span> zone edges against the estimator's final numbers.</p>
+<p class="cap">* XROS 5 and XROS 6 rows are estimates. The 0.6, 0.8 and 1.0Ω pods only have ECO, NORMAL and POWER modes, and neither manual gives their watts, so each pod is one point at about NORMAL: 0.6Ω about 18W and 0.8Ω about 12W (middle of reviewers' ranges), 1.0Ω about 12W (the estimator's XROS Pro default). The 0.4Ω pod is the full 15–30W range reviewers give. Watts are converted with the estimator's pod formula (about 80°C + 4.5°C per watt). <span class="chk">Check</span></p>
 </section>
 </div>
 </header>
@@ -658,6 +659,7 @@ footer{font-size:14px;color:var(--mute)}
 <li>CCELL Fino product page, <a href="https://www.ccell.com/battery/fino">ccell.com</a>.</li>
 <li>Vaporesso XROS 6 user manual, <a href="https://files.vaporesso.com/manual/xros_6.pdf">files.vaporesso.com</a> (pod resistances, POWER/NORMAL/ECO modes, 0.4Ω wattage steps, Quick Draw presets, Prime Coil).</li>
 <li>Vaporesso XROS 5 user manual (official, from <a href="https://www.vaporesso.com/download-manuals-for-vapes">Vaporesso's manuals page</a>): pod resistances, POWER/NORMAL/ECO modes, wattage only on the 0.4Ω pod, 5-minute priming wait. It doesn't give the wattage step size.</li>
+<li>Blacknote reviews of the <a href="https://www.blacknote.com/blog/vaporesso-xros-5-pod-kit-review/">XROS 5</a> and <a href="https://www.blacknote.com/blog/vaporesso-xros-6-pod-kit-review/">XROS 6</a> (wattage ranges by pod, used for the chart estimates).</li>
 <li>Vaporesso's official manual downloads for all its devices: <a href="https://www.vaporesso.com/download-manuals-for-vapes">vaporesso.com/download-manuals-for-vapes</a>.</li>
 </ol>
 <p>Harm-reduction information only. Not medical advice. Draft for review by ClusterBuds; device specs change, so check yours against its manual.</p>
@@ -669,7 +671,7 @@ footer{font-size:14px;color:var(--mute)}
 const MIN=100,MAX=280,pc=t=>((t-MIN)/(MAX-MIN)*100).toFixed(2)+'%';
 const Z=[[MIN,150,'Too cool','var(--cool)','var(--mute)'],[150,160,'','var(--okf)',''],[160,190,'Target','var(--ok)','var(--bg)'],[190,220,'Hot','var(--hot)','var(--pkink)'],[220,MAX,'Combustion','var(--red)','#fff']];
 document.getElementById('zones').innerHTML=Z.map(z=>`<span style="flex:${z[1]-z[0]};background:${z[3]};color:${z[4]}">${z[2]}</span>`).join('');
-const R=[['Fixed 11W pod (XROS 2/3)',125,135,''],['XROS Pro, 0.8Ω pod',148,156,''],['Ispire Daab, set',160,185,'ok'],['Ceramic cart 2.4–2.8V',165,185,'ok'],['Quartz cart 2.4–2.8V',175,190,'ok'],['Ceramic cart 3.0–3.4V',195,215,''],['Yocan Orbit 3.4V white',206,214,''],['Ceramic cart 3.6V+',230,250,'bad'],['Yocan Orbit 3.7V blue',230,238,'bad'],['Yocan Orbit 4.0V green',256,264,'bad']];
+const R=[['Fixed 11W pod (XROS 2/3)',125,135,''],['XROS 5/6, 0.8Ω pod*',130,138,''],['XROS 5/6, 1.0Ω pod*',130,138,''],['XROS 5/6, 0.4Ω, adj. 15–30W*',148,215,''],['XROS Pro, 0.8Ω pod',148,156,''],['XROS 5/6, 0.6Ω pod*',157,165,''],['Ispire Daab, set',160,185,'ok'],['Ceramic cart 2.4–2.8V',165,185,'ok'],['Quartz cart 2.4–2.8V',175,190,'ok'],['Ceramic cart 3.0–3.4V',195,215,''],['Yocan Orbit 3.4V white',206,214,''],['Ceramic cart 3.6V+',230,250,'bad'],['Yocan Orbit 3.7V blue',230,238,'bad'],['Yocan Orbit 4.0V green',256,264,'bad']];
 document.getElementById('rows').innerHTML=R.map(r=>{const lab=r[2]-r[1]>10?`${r[1]}–${r[2]}`:`~${Math.round((r[1]+r[2])/2)}`;return `<div class="hr"><span>${r[0]}</span><div class="tr" style="--a:${pc(150)};--b:${pc(190)};--c:${pc(220)}"><div class="bar ${r[3]}" style="left:${pc(r[1])};width:calc(${pc(r[2])} - ${pc(r[1])})"></div></div><span class="v">${lab}°</span></div>`}).join('');
 document.getElementById('ticks').innerHTML=[100,130,160,190,220,250,280].map((t,i)=>`<span class="${i%2?'alt2':''}" style="left:${pc(t)}">${t}°${i%2?'':'C'}</span>`).join('');
 const VT=document.getElementById('vtab');
