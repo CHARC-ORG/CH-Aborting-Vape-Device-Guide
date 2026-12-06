@@ -21,10 +21,21 @@ https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/
 - Mix ratios by device
 - Inhale and hold technique
 - Troubleshooting and safety
+- Australia: vape hardware rules, a dated table of device types, lawful routes for cluster headache care, and quit-nicotine support, with official sources
 
 ## Contributing
 
 Corrections are welcome, especially device specs marked **Check** in the guide. Open an issue or a pull request that edits `index.html`, and include a source (a maker page, manual or your own measurements) for any spec you change.
+
+## Updating the Australia chapter
+
+The Australia chapter (`id="australia"` in `index.html`) is built to be kept current:
+
+1. Change the **Last checked** date at the top of the chapter.
+2. Edit the row for the device type in the device table (`id="au-devices"`), including its **Checked** date. Add a row for any new device family.
+3. Add each new source to the chapter's source list (A1, A2, ...) with the date you read it.
+
+Keep it factual: describe the law and cite official pages (TGA, Office of Drug Control, legislation.gov.au). No advice on getting around customs or the law.
 
 ## Related
 
