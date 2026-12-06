@@ -21,7 +21,7 @@ https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/
 - Mix ratios by device
 - Inhale and hold technique
 - Troubleshooting and safety
-- Australia: vape hardware rules, with a dated table of device types and official sources
+- Australia: vape hardware rules, a dated table of device types, lawful routes for cluster headache care, and quit-nicotine support, with official sources
 
 ## Contributing
 
