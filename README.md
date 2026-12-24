@@ -20,6 +20,8 @@ https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/
 python3 tools/build_clusterinfo.py
 ```
 
+A GitHub Action (`.github/workflows/build-clusterinfo.yml`) runs that script and commits the result whenever a change to `index.html`, the script or the CSS is pushed to `main`, so the two pages stay in step even if you edit the guide directly on GitHub.
+
 ## Contents
 
 - Heat-zone chart: where common setups land between "too cool" and "combustion"
