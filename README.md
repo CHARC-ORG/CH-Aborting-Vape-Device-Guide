@@ -12,6 +12,14 @@ When GitHub Pages is turned on for this repository (Settings → Pages → Deplo
 
 https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/
 
+### ClusterInfo-styled version
+
+`clusterinfo.html` is the same guide in the colors and layout of clusterinfo.org, with light and dark modes. It is generated, so don't edit it by hand. After changing `index.html` (words) or `tools/clusterinfo.css` (look), run:
+
+```
+python3 tools/build_clusterinfo.py
+```
+
 ## Contents
 
 - Heat-zone chart: where common setups land between "too cool" and "combustion"
