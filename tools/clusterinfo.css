@@ -1,0 +1,62 @@
+/* ClusterInfo theme. Added after the guide's own CSS by tools/build_clusterinfo.py.
+   Change the look here, never in clusterinfo.html, which is generated.
+   Colours are clusterinfo.org's own light and dark values, plus teal, orange and red
+   for the heat zones. Its heading font (Suisse Neue) is a paid font, so Roboto Serif stands in. */
+:root{color-scheme:dark;
+--bg:#0f3367;--panel:#103c7d;--ink:#fffcfa;--mute:#b7c0ce;--line:#fffcfa33;--glow:#114fad;--rule:#dce3fd;
+--em:#dce3fd;--emf:#1860cb;--ok:#4cc9b8;--okf:#17616f;--cool:#24426f;--hot:#80513f;--red:#e57373;--zt:#000;
+--pk:#45386f;--pkink:#f9f3e9;
+--head:"Roboto Serif",Georgia,serif}
+:root.light{color-scheme:light;
+--bg:#fffcfa;--panel:#f9f3e9;--ink:#000;--mute:#4a4a4a;--line:#00000026;--glow:#dce3fd;--rule:#b2a5d9;
+--em:#114fad;--emf:#dce3fd;--ok:#0f766e;--okf:#bfe6df;--cool:#e6e6ee;--hot:#f3cfb2;--red:#b3261e;--zt:#fff;
+--pk:#ece4f5;--pkink:#4b2a63}
+body{font:17px/1.65 Inter,system-ui,sans-serif;background:linear-gradient(var(--glow),var(--bg) 480px) var(--bg) no-repeat}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:none}
+h1{font-size:clamp(32px,4vw,40px);line-height:1.2;letter-spacing:-.005em}
+h1::after{display:none}
+h2{font-size:clamp(26px,3vw,30px);line-height:1.2;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.3}
+a{text-underline-offset:2px}
+
+.site{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}
+.site a,.site button{font:500 12px/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.site .name{font:400 22px/1.2 var(--head);letter-spacing:0;text-transform:none;margin-right:auto}
+.site button{background:none;border:1px solid var(--line);border-radius:5px;padding:8px 14px;min-height:44px;cursor:pointer}
+.site a:hover,.site button:hover{opacity:.7}
+.site :focus-visible,.toc :focus-visible{outline:2px solid var(--em);outline-offset:3px}
+
+.layout{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr)}
+.layout .band{padding:48px 0;background:none}
+.layout .band+.band,main .band:first-child,footer.band{border-top:1px solid var(--rule)!important}
+.top{border-top:0}
+.layout header.band{padding-top:40px}
+.toc summary{font:400 24px/1.3 var(--head);cursor:pointer}
+.toc ol{list-style:none;counter-reset:c;margin:10px 0 0;padding:0}
+.toc li{counter-increment:c;display:grid;grid-template-columns:32px minmax(0,1fr);font-size:14px;line-height:1.4;margin:0}
+.toc li::before{content:counter(c) ".";padding:5px 0}
+.toc a{color:var(--ink);text-decoration:none;padding:5px 0}
+.toc a:hover{text-decoration:underline}
+@media(max-width:1039px){.toc{border:1px solid var(--line);border-radius:5px;padding:12px 16px;margin-bottom:32px}.toc summary{font:500 15px/1.5 Inter,system-ui,sans-serif}.toc a,.toc li::before{padding:10px 0}}
+@media(min-width:1040px){
+.layout{grid-template-columns:minmax(0,1fr) 250px;column-gap:64px}
+.layout>*{grid-column:1}
+.layout>.toc{grid-column:2;grid-row:1/span 3}
+.toc details{position:sticky;top:32px;padding-top:40px;max-height:100vh;overflow-y:auto}
+.toc summary{list-style:none}.toc summary::-webkit-details-marker{display:none}}
+
+.warn,.calc,.path li,.steps>div{border-radius:5px}
+.warn{background:none;color:var(--ink);border:1px solid var(--ink)}
+.calc,.path li{background:var(--panel);border:1px solid var(--line)}
+.path li::before{background:var(--emf);color:var(--ink)}
+.calc output{border-radius:5px}
+.box{border-left-width:3px}
+.verdict,.chk{font-weight:500;border-radius:5px}
+th{border-bottom:1px solid var(--rule)}
+.tabs{border-bottom:1px solid var(--rule)}
+.tabs button{font-weight:500;font-size:15px;border-radius:5px 5px 0 0}
+.zones span:last-child{color:var(--zt)!important}
+@media print{.site button,.toc{display:none}}
+/* Same columns for the zone header, rows and ticks, so the zones line up with the bars */
+.scale,.hr{font-size:15px;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 4.6em}
+@media(max-width:600px){.scale,.hr{font-size:13px;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5em}.hr .v{font-size:12px}}

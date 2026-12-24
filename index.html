@@ -39,7 +39,7 @@ nav.scroll a{flex:none;padding:9px 12px;color:var(--ink);text-decoration:none;fo
 nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--emf);outline:2px solid var(--em)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 .heat{margin-top:26px}
-.scale,.hr{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 3.6em;gap:0 12px;align-items:center}
+.scale,.hr{display:grid;font-size:15px;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 4.6em;gap:0 12px;align-items:center}
 .zones{position:relative;height:30px;display:flex;font-size:13px;font-weight:700}
 .zones span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .hr{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -118,7 +118,7 @@ footer{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fillfig{grid-template-columns:minmax(0,1fr)}.fillfig svg{max-height:280px}}
 @media(max-width:980px){.steps{flex-direction:column}.steps>div{min-width:0;min-height:0!important;flex:none!important;flex-direction:row!important;align-items:baseline;justify-content:space-between!important;gap:12px}.steps i{text-align:right}}
 @media(max-width:700px){.dev{grid-template-columns:96px minmax(0,1fr);gap:14px}.dev dl{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.dev dd{margin-bottom:8px}.tabs button{flex:1 1 40%;font-size:15px;padding:8px}}
-@media(max-width:600px){.scale,.hr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em}.ticks .alt2{display:none}.hr{font-size:13px}.zones span{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
+@media(max-width:600px){.scale,.hr{font-size:13px;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5em}.hr .v{font-size:12px}.ticks .alt2{display:none}.hr{font-size:13px}.zones span{font-size:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -155,6 +155,7 @@ footer{font-size:14px;color:var(--mute)}
 <li><b>Check it's safe for you.</b> Read <a href="#safety">Safety</a> and the interactions chapter of the <a href="https://www.clusterinfo.org/en/guides/dmt-for-cluster-headaches">ClusterInfo guide</a>. If you take lithium, for any reason, do not use DMT.</li>
 <li><b>Pick a device.</b> Most beginners do best with a 510 battery you can set in volts, plus a ceramic cart: see the <a href="#summary">Summary</a>. Already own a pod vape? Read the <a href="#d-pod">Pod systems</a> tab first: many pods run too cool for DMT, and ECO mode never works.</li>
 <li><b>Gather the kit.</b> The device and a spare cart or pod, plain unflavoured PG (and a little VG for pods), a 1ml or 3ml blunt-tip syringe, a 0.001g scale if you want to weigh doses, paper towels, and tape or labels.</li>
+<li><b>Know where the kit comes from.</b> Empty carts, pods and batteries are vape hardware, sold by vape and CBD shops and by the makers listed in <a href="#carts">510 carts and batteries</a>, usually in packs. Pharmacies don't stock them: the one thing to ask a pharmacy for is the blunt-tip syringe ("oral dosing syringe"). Australia is the exception, and not a helpful one: see <a href="#australia">Australia</a>.</li>
 <li><b>Fill it and let it soak.</b> Follow <a href="#fill">Filling a cart or pod</a>. Use a new cart or pod, never one that has held nicotine or flavoured liquid.</li>
 <li><b>Practise with plain PG.</b> Before any medicine, fill a spare cart with plain PG and practise the puff with it. It costs nothing, shows you leaks, and gets you past the first cough. Then do a pain-free practice with your mix and a sober sitter: see <a href="#dialin">Dial in before you need it</a>.</li>
 <li><b>Learn the puff.</b> Short sip, breathe deep into the lungs, hold: see <a href="#technique">Inhale and hold</a>.</li>
@@ -174,7 +175,7 @@ footer{font-size:14px;color:var(--mute)}
 <tr><td><b>510 battery + ceramic cart</b></td><td>2.4–2.8V</td><td>1:1 to 1:3</td><td>Medium</td><td><span class="verdict">Best place to start</span></td></tr>
 <tr><td><b>Pod, adjustable watts</b></td><td>Pod-specific, see below</td><td>1:2 to 1:3</td><td>Medium–high</td><td><span class="verdict">Works if adjustable</span></td></tr>
 <tr><td><b>Pod, fixed low power or ECO mode</b></td><td>n/a</td><td>1:2 to 1:3</td><td>Medium–high</td><td><span class="verdict no">Usually too cool</span></td></tr>
-<tr><td><b>RTA tank + TC box mod</b></td><td>TC 140–150°C (285–300°F), 12–15W</td><td>about 1:1 to 1:3, ≤15% VG</td><td>Low</td><td><span class="verdict">Most reliable, more setup</span></td></tr>
+<tr><td><b>RTA tank + TC box mod</b></td><td>TC 140–150°C (285–300°F), 12–15W</td><td>about 1:1 to 1:3, ≤15–20% VG</td><td>Low</td><td><span class="verdict">Most reliable, more setup</span></td></tr>
 <tr><td><b>E-rig / TC wax device</b></td><td>160–185°C (320–365°F) or lowest preset</td><td>No liquid, dry load</td><td>None</td><td><span class="verdict">Home use</span></td></tr>
 <tr><td><b>Cotton-wick cart</b></td><td>Bottom of the range, short draws</td><td>1:1 to 1:3</td><td>Medium</td><td><span class="verdict no">Avoid; last resort only</span> (<a href="#cotton">why</a>)</td></tr>
 <tr><td><b>Torch, lighter, glass pipe</b></td><td>n/a</td><td>n/a</td><td>n/a</td><td><span class="verdict no">Avoid</span></td></tr>
@@ -366,7 +367,7 @@ footer{font-size:14px;color:var(--mute)}
 
 </div>
 <h3>Other devices</h3>
-<p><b>E-mesh RDAs</b> (drip onto a mesh strip) are efficient and easy to clean, but they're open drippers, so they aren't handy at 3am. <b>Disposable pre-filled pens</b> work, but their strength is unknown: start with a tiny puff. <b>Glass pipes and torches</b> give uncontrolled heat and burn much of the dose. Avoid them. <b>Cotton-wick carts</b> are a last resort only: see <a href="#cotton">Cotton-wick carts</a>.</p>
+<p><b>E-mesh RDAs</b> (drip onto a mesh strip) are efficient and easy to clean, but they're open drippers, so they aren't handy at 3am. <b>Disposable pre-filled pens</b> work, but their strength is unknown: start with a tiny puff. <b>Glass pipes and torches</b> give uncontrolled heat and burn much of the dose. Avoid them. <b>Cotton-wick carts</b> are a last resort only: see <a href="#cotton">Cotton-wick carts</a>. <b>Empty all-in-one (AIO) pens</b> (iKrusher Viro, Helio and others) are sold unfilled and you fill them like a cart, but the battery and coil are built in and usually unmarked, so you can't set a voltage, repeat a setting, or swap the cart when it clogs. ORG hasn't tested one with DMT. <span class="chk">Check</span></p>
 </div>
 </section>
 
@@ -441,7 +442,7 @@ footer{font-size:14px;color:var(--mute)}
 <tr><td><b>iKrusher Dano Pro</b></td><td>Not listed</td><td>2.8–2.9Ω (DNA)</td><td>Plastic, postless, short</td><td>Not listed</td><td>Not yet fill-tested.</td></tr>
 <tr><td><b>iKrusher Karno</b></td><td>Not listed</td><td>1.7Ω (DNA)</td><td>Glass and ceramic, posted</td><td>Not listed</td><td>Not yet fill-tested.</td></tr>
 </tbody></table></div>
-<p class="cap">Resistance readings marked DNA are ORG's measurements; the rest are from maker pages. O2VAPE lists 3.2–4.8V for its carts: those numbers are for cannabis oil and run hot for DMT. CCELL specs are from CCELL, Jupiter Research and Hamilton Devices pages; CCELL also sells under brand names (Jupiter, Hamilton), so the same cart can carry several labels.</p>
+<p class="cap">Where the resistance says "Not listed", the maker doesn't publish it: screw the cart onto a battery with a screen (Yocan UNI Pro 2.0, Zeus Ion Pro) and read the ohms before you set a voltage, because the same voltage makes very different heat on a 1.4Ω and a 2.8Ω cart. Resistance readings marked DNA are ORG's measurements; the rest are from maker pages. O2VAPE lists 3.2–4.8V for its carts: those numbers are for cannabis oil and run hot for DMT. CCELL specs are from CCELL, Jupiter Research and Hamilton Devices pages; CCELL also sells under brand names (Jupiter, Hamilton), so the same cart can carry several labels.</p>
 <h3>Which CCELL is it?</h3>
 <p>The model name is on the box, not the cart. <b>SE</b> and <b>EVO</b> carts are 1.4Ω and start at 2.4V. <b>EVO MAX</b> carts are 1.7Ω and start at about 2.6V. If the box is gone, read the resistance on a battery with a screen (Yocan UNI Pro 2.0, Zeus Ion Pro). All three lines lock once the mouthpiece is pressed on, so fill once and press only when you're done. The 2ml carts hold far more than one abort needs: a 0.5ml cart keeps each mix fresher. <span class="chk">Check</span> how each line performs with DMT: ORG hasn't tested them side by side.</p>
 <div class="grid2">
@@ -569,7 +570,7 @@ footer{font-size:14px;color:var(--mute)}
 <tr><td><b>E-rig</b></td><td>No carrier</td><td>Dry load</td><td>Weigh each load instead.</td></tr>
 </tbody></table></div>
 <div class="grid2" style="margin-top:20px">
-<div><h3 style="margin-top:0">PG or VG?</h3><p>DMT dissolves well in PG and poorly in VG. More VG makes liquid thicker (fewer leaks) but raises the risk of crystals, needs more heat, and hides the burnt taste that warns you it's too hot. Use nicotine-free, unflavored base.</p></div>
+<div><h3 style="margin-top:0">PG or VG?</h3><p>DMT dissolves well in PG and poorly in VG. More VG makes liquid thicker (fewer leaks) but raises the risk of crystals, needs more heat, and hides the burnt taste that warns you it's too hot. Use nicotine-free, unflavoured base.</p></div>
 <div><h3 style="margin-top:0">Crystals and cold</h3><p>Strong mixes (around 1:1 or stronger) can crystallize when cold. Seal the cart in a zip bag and warm it in hot water for 5 minutes, or keep it in an inside pocket. Store spare liquid sealed in the freezer.</p></div>
 </div>
 </div>
@@ -623,7 +624,7 @@ footer{font-size:14px;color:var(--mute)}
 <div>
 <h3 style="margin-top:0">When to stop</h3>
 <div class="box">
-<p><b>Stop when the cluster attack is gone.</b> If a puff does nothing, or only reduces the pain, take another puff. Keep going one puff at a time until the attack is reduced and completely gone.</p>
+<p><b>Stop when the cluster attack is gone.</b> If a puff does nothing, or only reduces the pain, take another puff. Keep going one puff at a time until it is completely gone.</p>
 <p><b>Wait 30 to 90 seconds between puffs,</b> so you can feel what the last one did.</p>
 <p style="margin:0"><b>More puffs mean a stronger psychedelic effect,</b> and puffs taken close together stack up faster. Use the least medicine that stops the attack.</p>
 </div>
@@ -672,7 +673,7 @@ footer{font-size:14px;color:var(--mute)}
 <li>Don't run a coil below the ohm minimum your mod or battery lists.</li>
 <li>Keep a second charged battery by the bed. A flat pen mid-attack is the worst time to find out.</li>
 </ul>
-<div class="box p"><b>Call emergency services</b> (911 US, 112 EU, 999 UK) for a seizure, high fever, collapse, a racing irregular heartbeat with feeling very unwell, or symptoms getting rapidly worse. Tell them what was taken.</div>
+<div class="box p"><b>Call emergency services</b> (911 US, 112 EU, 999 UK, 000 Australia) for a seizure, high fever, collapse, a racing irregular heartbeat with feeling very unwell, or symptoms getting rapidly worse. Tell them what was taken.</div>
 </div>
 </div>
 </section>
@@ -806,6 +807,7 @@ footer{font-size:14px;color:var(--mute)}
 <ul>
 <li><b>Any electronic vaporiser counts.</b> A "vaping device" is any device that uses a heating element, powered electronically, to make an aerosol or vapour for inhaling. That includes devices that are incomplete or unfinished. So 510 batteries, pod devices, box mods, e-rigs and dry-herb vaporisers all fall inside it.<sup>A1</sup></li>
 <li><b>Empty parts count too.</b> Unfilled cartridges, pods, tanks and other vessels made to hold a vaping liquid are "vaping accessories".<sup>A2</sup></li>
+<li><b>Pharmacies are the only lawful seller, and only for nicotine.</b> A pharmacy may supply a vaping device or an empty cart, pod or tank only to help someone quit smoking or manage nicotine dependence, and only from the products its suppliers have notified to the TGA.<sup>A2 A4</sup> Empty 510 carts are not generally among them, so expect a pharmacy not to have one.</li>
 <li><b>Nicotine-free is no exception.</b> Since 1 July 2024 it has been unlawful for any non-pharmacy retailer (vape shops, tobacconists, convenience stores, service stations) to sell any vape, even one with no nicotine.<sup>A3</sup></li>
 </ul>
 
@@ -837,7 +839,7 @@ footer{font-size:14px;color:var(--mute)}
 <h3>Legitimate routes for cluster headache care</h3>
 <p>DMT is illegal to possess, use, make, sell or import in Australia, under both federal and state law.<sup>A9 A10</sup> These are the lawful routes we know of:</p>
 <ul>
-<li><b>See a neurologist.</b> Ask your GP for a referral. Approved acute treatments include high-flow oxygen through a mask and triptans (including injections). Preventives include verapamil, lithium and neuromodulation, with nerve blocks or short steroid courses as bridging treatments.<sup>A11</sup> If you take lithium, never use DMT: the combination can cause seizures (see <a href="#safety">Safety</a>).</li>
+<li><b>See a neurologist.</b> Ask your GP for a referral. Approved acute treatments include high-flow oxygen through a non-rebreather mask and triptans (including injections). Preventives include verapamil, lithium and neuromodulation, with nerve blocks or short steroid courses as bridging treatments.<sup>A11</sup> If you take lithium, never use DMT: the combination can cause seizures (see <a href="#safety">Safety</a>).</li>
 <li><b>Clinical trials.</b> The George Institute's PEACE pilot trial is testing psilocybin to prevent cluster headache attacks. It is funded by the Medical Research Future Fund and was announced in September 2025.<sup>A12</sup> Search the <a href="https://anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a> for "cluster headache" to find trials that are recruiting.</li>
 <li><b>Advocacy.</b> Since 1 July 2023, psychiatrists approved under the TGA's Authorised Prescriber scheme can prescribe psilocybin and MDMA for specific mental health conditions.<sup>A13</sup> No such pathway exists for DMT or for headache disorders. Patient groups and researchers can push for trials and for changes to scheduling.</li>
 </ul>
