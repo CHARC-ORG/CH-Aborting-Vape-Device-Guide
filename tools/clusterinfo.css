@@ -75,3 +75,8 @@ body{background:#fff}
 .hr,.dev,.path li,.box,.warn,figure{break-inside:avoid}
 a{color:#000}
 }
+
+/* Links out to the dose estimator and the outcome tracker. */
+.tools,.tools a{border-radius:5px}
+.tools{border-width:1px}
+.tools a{border-width:1px;font-weight:500}

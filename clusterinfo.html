@@ -66,6 +66,13 @@ footer b,.lede b{color:var(--ink)}
 .dev dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
 .dev dt{font-weight:700}
 .dev dd{margin:0}
+.tools{border:2px solid var(--em);background:var(--emf);padding:16px 18px;margin:22px 0;max-width:860px}
+.tools>p{margin:0 0 12px;font-size:15px;max-width:none}
+.tools .row{display:flex;flex-wrap:wrap;gap:10px}
+.tools a{display:block;flex:1 1 260px;background:var(--bg);border:2px solid var(--em);color:var(--ink);text-decoration:none;padding:12px 14px;font-weight:700}
+.tools a span{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.tools a:hover,.tools a:focus-visible{background:var(--em);color:var(--bg);outline:none}
+.tools a:hover span,.tools a:focus-visible span{color:var(--bg)}
 .verdict{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--emf);color:var(--em)}
 .verdict.no{background:var(--pk);color:var(--pkink)}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -191,6 +198,11 @@ body{background:#fff}
 .hr,.dev,.path li,.box,.warn,figure{break-inside:avoid}
 a{color:#000}
 }
+
+/* Links out to the dose estimator and the outcome tracker. */
+.tools,.tools a{border-radius:5px}
+.tools{border-width:1px}
+.tools a{border-width:1px;font-weight:500}
 </style>
 <script>try{if(localStorage.getItem('vape-guide-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -255,6 +267,13 @@ a{color:#000}
 <li><b>During an attack, know when to stop.</b> One puff at a time, 30–90 seconds apart, until the attack is gone: see <a href="#working">How to tell it's working</a>.</li>
 <li><b>If it doesn't work,</b> it's usually the device. Use <a href="#trouble">Troubleshooting</a>.</li>
 </ol>
+<div class="tools">
+<p><b>Two free tools go with this guide.</b> Both run in your browser and need no account.</p>
+<div class="row">
+<a href="https://charc-org.github.io/nndmt-ch-dose-estimator/">Estimate your dose &rarr;<span>Enter your device, coil and voltage. It estimates the coil temperature and the milligrams of DMT in a puff.</span></a>
+<a href="https://charc-org.github.io/ch-dmt-abort-outcome-tracker/">Log what happened &rarr;<span>Record each attempt: Kip level, settings, outcome, side effects. It builds the community dataset no study has.</span></a>
+</div>
+</div>
 </div>
 </section>
 
@@ -575,6 +594,7 @@ a{color:#000}
 </ol>
 <p><b>DMT share</b> = DMT weight ÷ (DMT weight + carrier weight). PG weighs about 1.04g per ml, so 1:1 is about 49% DMT, 1:2 about 32%, 1:3 about 24%, 1:4 about 19%.</p>
 <p>This is what leaves the cart, not what you absorb: some is exhaled or condenses in the mouthpiece. Use it to compare settings and keep your own log, not as a medical dose.</p>
+<p>No scale? The <a href="https://charc-org.github.io/nndmt-ch-dose-estimator/">dose estimator</a> works the other way round: it models the milligrams per puff from your device settings instead of from weight. If you have a scale, run both and compare them.</p>
 </div>
 <form class="calc" id="calc" aria-label="Per-puff calculator">
 <label for="cr">Mix ratio, DMT : PG (grams of DMT : ml of PG)</label>
@@ -721,6 +741,12 @@ a{color:#000}
 <p><b>Wait 30 to 90 seconds between puffs,</b> so you can feel what the last one did.</p>
 <p style="margin:0"><b>More puffs mean a stronger psychedelic effect,</b> and puffs taken close together stack up faster. Use the least medicine that stops the attack.</p>
 </div>
+</div>
+</div>
+<div class="tools">
+<p><b>Keep a record of what worked.</b> Attack by attack, that is the only way anyone learns which settings abort an attack and which don't. Nothing published so far covers it.</p>
+<div class="row">
+<a href="https://charc-org.github.io/ch-dmt-abort-outcome-tracker/">Log this attempt &rarr;<span>Kip level before and at the peak, device and dose, how fast the pain changed, side effects. Anonymous, kept in your browser, yours to export or delete.</span></a>
 </div>
 </div>
 </div>
@@ -976,7 +1002,8 @@ a{color:#000}
 <h2>Sources</h2>
 <ol>
 <li>ClusterInfo: <a href="https://www.clusterinfo.org/en/guides/dmt-for-cluster-headaches">Aborting attacks with DMT</a> (preparation, technique, sitter and safety chapters; signs it's working; blunt-tip syringe).</li>
-<li>CHARC: <a href="https://github.com/CHARC-ORG/nndmt-ch-dose-estimator">nnDMT CH Abort Dose Estimator v1.0</a> (device temperature and efficiency tables). MIT license, not medical advice.</li>
+<li>CHARC: <a href="https://charc-org.github.io/nndmt-ch-dose-estimator/">nnDMT CH Abort Dose Estimator</a> (device temperature and efficiency tables; <a href="https://github.com/CHARC-ORG/nndmt-ch-dose-estimator">source</a>). MIT license, not medical advice.</li>
+<li>CHARC: <a href="https://charc-org.github.io/ch-dmt-abort-outcome-tracker/">CH nnDMT Abort Outcome Tracker</a>, the companion logging tool for abort attempts (<a href="https://github.com/CHARC-ORG/ch-dmt-abort-outcome-tracker">source</a>). MIT license, not medical advice.</li>
 <li>ORG: Entheogen Vaporizer Guides; Cartridge Entheogen Vaporizers; RTA Vaporization Guide (community testing notes).</li>
 <li>ClusterBuds community advice on devices, mix ratios and inhale technique.</li>
 <li>Cart and battery maker pages: <a href="https://o2vape.com/product-category/vape-cartridges/">O2VAPE carts</a>, <a href="https://www.heliosupply.com/products/1ml-quartz-core-ceramic-xl-cartridge">Helio Quartz Core Ceramic XL</a>, <a href="https://www.alphagreenvape.com/">Alpha Green Vape</a>, <a href="https://www.yocanvaporizer.com/products/yocan-uni-pro-2-0">Yocan UNI Pro 2.0</a>, <a href="https://tvape.com/zeus-ion-pro.html">Zeus Ion Pro (TVape)</a>, <a href="https://vaping360.com/vape-products/o2vape-flip-ultra/">O2VAPE Flip Ultra (Vaping360)</a>, <a href="https://elementvape.com/hamilton-devices-ps1-vaporizer">Hamilton PS1 (Element Vape)</a>.</li>
