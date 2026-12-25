@@ -76,3 +76,8 @@ body{background:#fff}
 a{color:#000}
 .site a[href^="http"]::after,footer a[href^="http"]::after{content:" (" attr(href) ")";font-size:11px;color:#444;word-break:break-all}
 }
+
+/* Links out to the dose estimator and the outcome tracker. */
+.tools,.tools a{border-radius:5px}
+.tools{border-width:1px}
+.tools a{border-width:1px;font-weight:500}

@@ -47,9 +47,22 @@ The Australia chapter (`id="australia"` in `index.html`) is built to be kept cur
 
 Keep it factual: describe the law and cite official pages (TGA, Office of Drug Control, legislation.gov.au). No advice on getting around customs or the law.
 
+## Companion tools
+
+The guide links out to two browser tools, from "Start here", from the weighing
+section and from the end of the technique chapter. Keep those links working.
+
+- **[Dose estimator](https://charc-org.github.io/nndmt-ch-dose-estimator/)**
+  ([source](https://github.com/CHARC-ORG/nndmt-ch-dose-estimator)): estimates coil
+  temperature and mg of DMT per puff from device settings. Also the source of this
+  guide's device temperature estimates, so the two must agree: change the device
+  tables in both, or neither.
+- **[Outcome tracker](https://charc-org.github.io/ch-dmt-abort-outcome-tracker/)**
+  ([source](https://github.com/CHARC-ORG/ch-dmt-abort-outcome-tracker)): logs abort
+  attempts (Kip level, device, dose, outcome, side effects) for community research.
+
 ## Related
 
-- [nnDMT CH Abort Dose Estimator](https://github.com/CHARC-ORG/nndmt-ch-dose-estimator): the source of the device temperature estimates
 - [ClusterInfo.org](https://www.clusterinfo.org/en)
 
 ## License
