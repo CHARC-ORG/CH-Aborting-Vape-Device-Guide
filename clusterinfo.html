@@ -190,6 +190,7 @@ body{background:#fff}
 .layout .band{padding:24px 0;break-inside:avoid}
 .hr,.dev,.path li,.box,.warn,figure{break-inside:avoid}
 a{color:#000}
+.site a[href^="http"]::after,footer a[href^="http"]::after{content:" (" attr(href) ")";font-size:11px;color:#444;word-break:break-all}
 }
 </style>
 <script>try{if(localStorage.getItem('vape-guide-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
