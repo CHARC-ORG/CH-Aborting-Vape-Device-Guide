@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   rebuild:
@@ -32,3 +33,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "Rebuild clusterinfo.html from index.html" -- clusterinfo.html
           git push
+          echo "rebuilt=yes" >> "$GITHUB_OUTPUT"
+        id: commit
+      # A push made with GITHUB_TOKEN doesn't start another workflow, and Pages
+      # publishes through one, so ask for the build explicitly.
+      - name: Publish the rebuilt page
+        if: steps.commit.outputs.rebuilt == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

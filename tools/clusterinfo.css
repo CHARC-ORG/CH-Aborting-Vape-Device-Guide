@@ -60,3 +60,18 @@ th{border-bottom:1px solid var(--rule)}
 /* Same columns for the zone header, rows and ticks, so the zones line up with the bars */
 .scale,.hr{font-size:15px;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 4.6em}
 @media(max-width:600px){.scale,.hr{font-size:13px;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5em}.hr .v{font-size:12px}}
+
+/* Printing: ClusterInfo's guide has a print link and their pages print light, so this one does too */
+@media print{
+:root{color-scheme:light;
+--bg:#fff;--panel:#f4f1ea;--ink:#000;--mute:#333;--line:#0003;--glow:#fff;--rule:#999;
+--em:#114fad;--emf:#e4ebfb;--ok:#0f766e;--okf:#d7eeea;--cool:#eceef3;--hot:#f3dcc9;--red:#b3261e;--zt:#fff;
+--pk:#f1ecf6;--pkink:#3b2050}
+body{background:#fff}
+.site button,.toc,.tabs{display:none}
+/* Print every device tab, not just the open one */
+.js .panel[hidden]{display:block!important}
+.layout .band{padding:24px 0;break-inside:avoid}
+.hr,.dev,.path li,.box,.warn,figure{break-inside:avoid}
+a{color:#000}
+}
